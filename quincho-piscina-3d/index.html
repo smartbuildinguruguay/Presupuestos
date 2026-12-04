@@ -76,6 +76,28 @@ body.walk #wbar{display:flex}
 #clog b{font-weight:700}
 #cin{font:16px Archivo,sans-serif;padding:8px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);min-height:40px}
 @media(max-width:600px){#livebar{top:84px}#clog{max-height:84px}}
+nav,#wbar,#pzb,.hint{display:none!important}
+header{padding:10px 12px}header .sub{display:none}header h1{font-size:15px}header>div{padding:6px 12px!important}
+body.walk header{display:none}
+#fab{position:absolute;right:12px;bottom:16px;display:flex;gap:8px;z-index:6;align-items:center}
+#fab button{min-height:48px;min-width:48px;padding:0 16px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#fab #wact2{background:#e4572e;color:#fff;border-color:#e4572e}#fab button[hidden]{display:none}
+#fab #mbtn{font-size:20px;padding:0 14px}
+#drawer{position:absolute;z-index:7;right:12px;bottom:76px;width:min(360px,calc(100vw - 24px));max-height:min(72vh,620px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:6px 14px 14px}
+#drawer[hidden]{display:none}
+#drawer h3{font:700 12px Archivo,sans-serif;color:var(--mut);margin:12px 0 6px;letter-spacing:0}
+#drawer .grp,#drawer #pz,#drawer .tabs{display:flex!important;flex-wrap:wrap;gap:6px;justify-content:flex-start!important;order:0!important;background:none;border:0;padding:0;pointer-events:auto}
+#drawer button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:transparent;color:var(--ink);font:600 13px Archivo,sans-serif;cursor:pointer}
+#drawer button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#drawer button[data-c].on{background:var(--acc);border-color:var(--acc);color:#fff}
+#drawer #pz button.on{background:#5e7f3a;border-color:#5e7f3a;color:#fff}
+#drawer .tip{font-size:12px;color:var(--mut);margin:10px 0 0}
+#drawer .dhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding-top:8px}
+#drawer .dhead b{font-size:15px}
+#livebar{top:56px!important}body.walk #livebar{top:12px!important}
+#livebar .lhead button{display:none}
+#livebar:not(.chat) #cin{display:none}
+#clog div{transition:opacity .6s}#livebar:not(.chat) #clog div.old{opacity:0;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 </style>
 <header><div><h1>Quincho, piscina y parrillero</h1><span class="sub">SBU · croquis volumétrico, medidas aproximadas · arrastrá para girar</span></div><div class="tabs" role="tablist"><button data-t="dis" class="on" role="tab">Diseño</button><button data-t="sys" role="tab">Sistema cascada</button></div></header>
@@ -96,6 +118,8 @@ body.walk #wbar{display:flex}
 <div id="mks"></div>
 <div id="joy" aria-label="Joystick para caminar"><div id="knob"></div></div>
 <div id="wbar"><span class="hint">Joystick o WASD para caminar · arrastrá para mirar · Shift corre · Espacio: acción (bomba, cascada, fuego) · B: birra · F: faso · Esc sale</span><button data-w="fp">1ª persona</button><button data-w="tp">3ª persona</button><button id="wact" hidden></button><button id="wbir">Birra (B)</button><button id="wfas">Faso (F)</button><button id="wsnd">Sonido</button><button class="et2b" id="wet2">Etapa 2: no</button><button id="wluz">Luz</button><button id="wout">Salir</button></div>
+<div id="fab"><button id="wact2" hidden></button><button id="chatbtn" hidden aria-label="Chat">Chat</button><button id="mbtn" aria-label="Opciones" aria-expanded="false">☰</button></div>
+<div id="drawer" hidden role="dialog" aria-label="Opciones"><div class="dhead"><b>Opciones</b><button id="dclose" aria-label="Cerrar">✕</button></div></div>
 <div id="lobby" hidden><form class="lb" id="lform"><h2>Recorrido en vivo</h2><p>Entrá con tu nombre y un código de sala. Todos los que usen el mismo código se ven, pasean, usan la piscina y hablan juntos.</p>
 <label>Tu nombre<input id="lname" maxlength="18" autocomplete="off" required></label>
 <label>Código de sala<input id="lroom" maxlength="12" autocomplete="off" required></label>
@@ -299,7 +323,7 @@ PAR=S;
 const CURT=(()=>{const g=CG(S);g.visible=false;fallL(g,1.15,1.4,-0.1,0.22,1.12);const b2=fallL(g,1.0,1.32,-0.1,0.3,1.17);b2.position.x=.04;const b3=fallL(g,.7,1.38,-0.1,0.26,1.08);b3.position.x=-.12;
  const f=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.35),foamM);f.rotation.x=-Math.PI/2;f.position.set(0,-0.085,1.14);g.add(f);return g})();
 const L2W=(lx,y,lz)=>new THREE.Vector3(4+(lx-lz)*0.7071,y,4+(lx+lz)*0.7071);
-function cas(k){Object.entries(CAS).forEach(([n,g])=>g.visible=n===k);document.querySelectorAll('nav button[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
+function cas(k){Object.entries(CAS).forEach(([n,g])=>g.visible=n===k);document.querySelectorAll('button[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 const STOOLS=[4.7,5.4,6.1].map(z=>{const g=new THREE.Group();g.userData.nomerge=true;g.position.set(5.12,0,z);S.add(g);const st=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.05,16),M.woodL);st.position.y=0.75;st.castShadow=true;g.add(st);const lg=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,.74,8),M.steel);lg.position.y=0.37;g.add(lg);const rg=new THREE.Mesh(new THREE.TorusGeometry(.15,.012,6,16),M.steel);rg.rotation.x=Math.PI/2;rg.position.y=0.3;g.add(rg);return{g,z,out:0,goal:0}});
 
 // parrillero afuera, paralelo a la barra
@@ -814,11 +838,11 @@ function netErr(e){const msg=(e&&e.type==='browser-incompatible')||!window.RTCPe
 const pzb=document.getElementById('pzb'),pz=document.getElementById('pz');pzb.addEventListener('click',()=>{pz.hidden=!pz.hidden;pzb.classList.toggle('on',!pz.hidden)});
 
 const V={sys:[[2.3,1.0,7.6],[4.5,0.05,5.1]],gen:[[-7.5,8.5,15],[3.5,0.8,3.8]],bbq:[[3.2,2.4,9.4],[7.6,1.3,6.0]],pool:[[1.6,1.6,9.8],[4.6,0.8,3.2]],top:[[4.5,19,3.6],[4.5,0,3.5]],cas:[[1.4,1.8,7.5],[4.1,0.7,3.9]]};
-document.querySelectorAll('nav button[data-c]').forEach(b=>b.addEventListener('click',()=>cas(b.dataset.c)));
+document.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',()=>cas(b.dataset.c)));
 cas('rocas');
 let goal=null;
-function go(k){const [p,t]=V[k];goal={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};document.querySelectorAll('nav button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
-document.querySelectorAll('nav button[data-k]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
+function go(k){const [p,t]=V[k];goal={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};document.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+document.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
 C.position.set(...V.gen[0]);O.target.set(...V.gen[1]);
 O.addEventListener('start',()=>{goal=null});
 function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);C.aspect=w/h;C.fov=w<600?55:40;C.updateProjectionMatrix()}
@@ -836,6 +860,23 @@ function mergeStatic(par,ex){const groups=new Map();par.children.slice().forEach
   const m=new THREE.Mesh(bg,list[0].material);m.castShadow=list[0].castShadow;m.receiveShadow=true;par.add(m);list.forEach(o=>par.remove(o))})}
 {const ex=new Set([GROUND,DECKR,BIG,wat]);const visit=o=>{if(o===AV||o===SYS||o===NG||o===FG||o===DOORG||o.userData.nomerge||o.isCamera)return;if(o.isScene||o.isGroup)mergeStatic(o,ex);o.children.slice().forEach(c=>{if(!c.isMesh)visit(c)})};visit(S);R.shadowMap.needsUpdate=true}
 
+// ===== menú único =====
+{const dr=document.getElementById('drawer'),$=id=>document.getElementById(id);
+ const sec=(t,els)=>{const h=document.createElement('h3');h.textContent=t;const g=document.createElement('div');g.className='grp';els.filter(Boolean).forEach(e=>g.appendChild(e));dr.appendChild(h);dr.appendChild(g);return g};
+ sec('Vista',[...document.querySelectorAll('nav button[data-k]')]);
+ const tabs=document.querySelector('.tabs');const h1=document.createElement('h3');h1.textContent='Modo';dr.appendChild(h1);dr.appendChild(tabs);
+ sec('Ambiente',[$('tod'),$('et2'),$('snd')]);
+ sec('Cascada',[...document.querySelectorAll('nav button[data-c]')]);
+ const pz=$('pz');pz.hidden=false;const h2=document.createElement('h3');h2.textContent='Paisajismo';dr.appendChild(h2);dr.appendChild(pz);
+ sec('Paseo',[document.querySelector('nav button[data-w=fp]'),document.querySelector('nav button[data-w=tp]'),$('wbir'),$('wfas'),$('wout')]);
+ sec('En vivo',[$('livebtn'),$('lcopy'),$('lmic'),$('lprox'),$('lexit')]);
+ const tip=document.createElement('p');tip.className='tip';tip.textContent='Paseo: joystick o WASD para caminar, arrastrá para mirar, Shift corre. Espacio hace la acción que aparece en el botón naranja (bomba, cascada, fuego, puerta, barra). B birra, F faso. M abre este menú.';dr.appendChild(tip);
+ const mb=$('mbtn'),open=v=>{dr.hidden=!v;mb.setAttribute('aria-expanded',v)};mb.addEventListener('click',()=>open(dr.hidden));$('dclose').addEventListener('click',()=>open(false));
+ dr.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.k||b.dataset.w||b.id==='livebtn'||b.dataset.t==='sys'||b.id==='wout'))open(false)});
+ addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&ae.tagName==='INPUT')return;if(e.key==='m'||e.key==='M')open(dr.hidden);if(e.key==='Escape')open(false)});
+ const wa=$('wact'),wa2=$('wact2');new MutationObserver(()=>{wa2.hidden=wa.hidden;wa2.textContent=wa.textContent}).observe(wa,{attributes:true,childList:true,characterData:true,subtree:true});wa2.addEventListener('click',()=>wa.click());
+ const lb=$('livebar'),cb=$('chatbtn');new MutationObserver(()=>{cb.hidden=lb.hidden}).observe(lb,{attributes:true});cb.addEventListener('click',()=>{lb.classList.toggle('chat');cb.classList.toggle('on',lb.classList.contains('chat'));if(lb.classList.contains('chat'))$('cin').focus()});
+ const clog=$('clog');new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)setTimeout(()=>n.classList.add('old'),9000)}))).observe(clog,{childList:true})}
 let FRN=0;
 loop();
 }
