@@ -8,7 +8,9 @@ Modelo 3D del patio: pérgola con comedor, piscina 3,8 × 2,3 m con cascada, bar
 - Vistas (general, piscina, planta, cascada, parrillero), luz de día / atardecer / noche y alternativas de paisajismo.
 - Tres variantes de cascada (rocas, muro llorón, lámina inox) y pestaña **Sistema cascada** con la bomba bajo la barra, la toma en la piscina y los caños.
 - Paseo en 1ª y 3ª persona: joystick o WASD, Espacio para tirarse de bomba, sentarse bajo la cascada y salir del agua; B birra, F faso.
-- Sonido de la cascada y pájaros.
+- Sonido de la cascada, pájaros y fuego.
+- Mesa de 3,2 m, mini galpón bajo la pérgola con heladeras, freezer y barra abierta a la mesa; mirador arriba de la pérgola con techo a cuatro aguas, escalera junto a los camastros y pasarela.
+- Espacio junto al parrillero prende y apaga el fuego (se ve para todos en el modo en vivo).
 
 ## Modo en vivo (varias personas)
 1. Tocá **En vivo**, poné tu nombre y un código de sala.
