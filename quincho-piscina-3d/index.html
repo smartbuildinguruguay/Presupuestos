@@ -98,6 +98,15 @@ body.walk header{display:none}
 #livebar .lhead button{display:none}
 #livebar:not(.chat) #cin{display:none}
 #clog div{transition:opacity .6s}#livebar:not(.chat) #clog div.old{opacity:0;pointer-events:none}
+#aipanel{position:absolute;z-index:7;left:12px;bottom:76px;width:min(380px,calc(100vw - 24px));max-height:min(60vh,520px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:10px 12px}
+#aipanel[hidden]{display:none}.aih{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.aih b{font-size:15px}
+#aipanel button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:transparent;color:var(--ink);font:600 13px Archivo,sans-serif;cursor:pointer}
+#ailog{overflow:auto;display:grid;gap:6px;font-size:14px;line-height:1.4;padding:2px 0 8px;min-height:60px}
+#ailog .me{justify-self:end;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:12px 12px 2px 12px;max-width:85%;overflow-wrap:anywhere}
+#ailog .ai{justify-self:start;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:6px 10px;border-radius:12px 12px 12px 2px;max-width:90%;overflow-wrap:anywhere}
+.air{display:flex;gap:6px}.air input{flex:1;font:16px Archivo,sans-serif;padding:8px 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--ink);min-height:42px}
+#fab #aibtn{background:#2f8fb8;color:#fff;border-color:#2f8fb8}#fab #grabbtn{background:#3b6d11;color:#fff;border-color:#3b6d11}
+body.walk #aipanel{bottom:150px}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 </style>
 <header><div><h1>Quincho, piscina y parrillero</h1><span class="sub">SBU · croquis volumétrico, medidas aproximadas · arrastrá para girar</span></div><div class="tabs" role="tablist"><button data-t="dis" class="on" role="tab">Diseño</button><button data-t="sys" role="tab">Sistema cascada</button></div></header>
@@ -118,8 +127,10 @@ body.walk header{display:none}
 <div id="mks"></div>
 <div id="joy" aria-label="Joystick para caminar"><div id="knob"></div></div>
 <div id="wbar"><span class="hint">Joystick o WASD para caminar · arrastrá para mirar · Shift corre · Espacio: acción (bomba, cascada, fuego) · B: birra · F: faso · Esc sale</span><button data-w="fp">1ª persona</button><button data-w="tp">3ª persona</button><button id="wact" hidden></button><button id="wbir">Birra (B)</button><button id="wfas">Faso (F)</button><button id="wsnd">Sonido</button><button class="et2b" id="wet2">Etapa 2: no</button><button id="wluz">Luz</button><button id="wout">Salir</button></div>
-<div id="fab"><button id="wact2" hidden></button><button id="chatbtn" hidden aria-label="Chat">Chat</button><button id="mbtn" aria-label="Opciones" aria-expanded="false">☰</button></div>
+<div id="fab"><button id="grabbtn" hidden>Agarrar</button><button id="rotbtn" hidden aria-label="Girar">↻</button><button id="delbtn" hidden aria-label="Borrar">🗑</button><button id="wact2" hidden></button><button id="aibtn" aria-label="Crear con Claude">✦ Crear</button><button id="chatbtn" hidden aria-label="Chat">Chat</button><button id="mbtn" aria-label="Opciones" aria-expanded="false">☰</button></div>
 <div id="drawer" hidden role="dialog" aria-label="Opciones"><div class="dhead"><b>Opciones</b><button id="dclose" aria-label="Cerrar">✕</button></div></div>
+<div id="aipanel" hidden><div class="aih"><b>Crear y cambiar</b><button id="aiclose" aria-label="Cerrar">✕</button></div><div id="ailog" aria-live="polite"></div><div class="air"><input id="aiin" placeholder="Ej: poné una sombrilla al lado de los camastros" maxlength="400" autocomplete="off"><button id="aisend">Enviar</button></div></div>
+<button id="restobj" hidden>Volver muebles al original</button>
 <div id="lobby" hidden><form class="lb" id="lform"><h2>Recorrido en vivo</h2><p>Entrá con tu nombre y un código de sala. Todos los que usen el mismo código se ven, pasean, usan la piscina y hablan juntos.</p>
 <label>Tu nombre<input id="lname" maxlength="18" autocomplete="off" required></label>
 <label>Código de sala<input id="lroom" maxlength="12" autocomplete="off" required></label>
@@ -248,9 +259,6 @@ for(let z=-0.2;z<3.8;z+=0.3)B(-0.25,8.9,2.85,2.92,z,z+0.08,M.wood);
 B(-0.25,8.9,2.95,2.96,-0.25,3.85,M.cover,false);
 B(0,8.65,2.4,2.43,3.58,3.6,M.led,false);
 // long table + benches
-B(0.4,3.6,0.72,0.78,1.2,1.95,M.woodL);
-[0.55,1.95,3.35].forEach(x=>{B(x,x+0.08,0,0.72,1.3,1.38,M.dark);B(x,x+0.08,0,0.72,1.77,1.85,M.dark)});
-[[0.55,0.9],[2.25,2.6]].forEach(([a,b])=>{B(0.25,3.75,0.42,0.47,a,b,M.wood);[0.4,1.95,3.55].forEach(x=>B(x,x+0.06,0,0.42,a+0.05,b-0.05,M.dark))});
 PAR=S;
 const grassM=new THREE.MeshStandardMaterial({color:0xa9b98a,roughness:.9}),grassM2=new THREE.MeshStandardMaterial({color:0xcfc39a,roughness:.9});
 const agM=new THREE.MeshStandardMaterial({color:0x6f7fd6,roughness:.7}),lavM=new THREE.MeshStandardMaterial({color:0x8b78b8,roughness:.9}),mbM=new THREE.MeshStandardMaterial({color:0x9d86d8,roughness:.7});
@@ -358,19 +366,6 @@ function camastro(x,z,rot,y=0){const g=new THREE.Group();g.position.set(x,y,z);g
  const r1=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.05,0.7),M.wood);r1.position.set(0,0,0.35);r1.castShadow=true;bk.add(r1);
  const c1=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.08,0.66),cushM);c1.position.set(0,0.065,0.35);c1.castShadow=true;bk.add(c1)}
 // camastros abajo, al nivel del comedor, apuntando al sol
-camastro(-3.25,3.3,Math.PI,-0.2);camastro(-2.2,3.3,Math.PI,-0.2);
-{const t=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.04,18),M.woodL);t.position.set(-2.72,0.25,1.6);t.castShadow=true;S.add(t);const l=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,.43,8),M.dark);l.position.set(-2.72,0.02,1.6);S.add(l)}
-// arriba, junto a la piscina: rincón de puffs y macetas grandes
-{const pufM=[new THREE.MeshStandardMaterial({color:0xc9764a,roughness:1}),new THREE.MeshStandardMaterial({color:0xe4dccb,roughness:1}),new THREE.MeshStandardMaterial({color:0x8c9a7a,roughness:1})];
- const cx=-1.7,cz=5.6;
- const mt=new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.32,24),M.woodL);mt.position.set(cx,0.16,cz);mt.castShadow=mt.receiveShadow=true;S.add(mt);
- [[0,-0.85],[0.8,0.35],[-0.8,0.35],[0,0.9]].forEach(([dx,dz],i)=>{const pf=new THREE.Mesh(new THREE.CylinderGeometry(.3,.32,.38,20),pufM[i%3]);pf.position.set(cx+dx,0.19,cz+dz);pf.scale.set(1,1,1);pf.castShadow=pf.receiveShadow=true;S.add(pf);const tp=new THREE.Mesh(new THREE.SphereGeometry(.3,20,8,0,Math.PI*2,0,Math.PI/2),pufM[i%3]);tp.scale.y=.25;tp.position.set(cx+dx,0.38,cz+dz);S.add(tp)});
- const rug=new THREE.Mesh(new THREE.CircleGeometry(1.35,32),new THREE.MeshStandardMaterial({color:0xd9cdb4,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(cx,0.005,cz);rug.receiveShadow=true;S.add(rug);
- const potM=new THREE.MeshStandardMaterial({color:0xb5653a,roughness:.95}),oliM=new THREE.MeshStandardMaterial({color:0x8a9a7c,roughness:.9,flatShading:true});
- function pot(x,z,s,olive){const pt=new THREE.Mesh(new THREE.CylinderGeometry(.38*s,.26*s,.65*s,18),potM);pt.position.set(x,.325*s,z);pt.castShadow=pt.receiveShadow=true;S.add(pt);
-  if(olive){const tr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.07,1.2,7),trunkM);tr.position.set(x,.65*s+.6,z);tr.rotation.z=.12;tr.castShadow=true;S.add(tr);for(let k=0;k<6;k++){const c=new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(.3,.42),1),oliM);c.position.set(x+rnd(-.35,.35),.65*s+rnd(1.25,1.65),z+rnd(-.35,.35));c.castShadow=true;S.add(c)}}
-  else tuft(x,z,.65*s,1.4,grassM2,S)}
- pot(-3.15,4.1,1.15,true);pot(-3.2,8.1,1.15,true);pot(-3.25,6.1,0.8,false);pot(-0.45,8.2,0.8,false)}
 
 // paisajismo: alternativas
 const NL=[];function nl(x,y,z,i,d,g){const l=new THREE.PointLight(0xffc27a,0,d);l.position.set(x,y,z);(g||S).add(l);NL.push([l,i])}
@@ -615,15 +610,14 @@ function buildAvatar(AV,cc){cc=cc||{};{const skin=new THREE.MeshStandardMaterial
   sh.push(s);el.push(e);hands.push(h)});
  AV.userData={torso,chest,head,hips,knees,feet,sh,el,hands,J:[torso,chest,head,...hips,...knees,...feet,...sh,...el,...hands]};AV.traverse(o=>{if(o.isMesh)o.castShadow=true})}}
 const AV=new THREE.Group();AV.visible=false;S.add(AV);buildAvatar(AV);
-const BLK=[[0.2,4.0,4,6.3],[4.22,5.32,4.18,6.47],[7.1,8.65,3.85,8.2],[0,1.2,3.25,3.86],[2.0,3.8,3.25,3.86],[3.7,5.0,3.2,4.3],[0.4,3.6,1.2,1.95],[0.25,3.75,0.55,0.9],[0.25,3.75,2.15,2.6],[-3.6,-1.85,1.3,3.3],
- [-2.12,-1.28,5.18,6.02],[-2.0,-1.4,4.45,5.05],[-1.2,-0.6,5.65,6.25],[-2.8,-2.2,5.65,6.25],[-2.0,-1.4,6.2,6.8],[-3.55,-2.75,3.7,4.5],[-3.6,-2.8,7.7,8.5],[-3.6,-2.9,6.15,6.75],[-0.85,-0.05,7.85,8.55],
+const BLK=[[0.2,4.0,4,6.3],[4.22,5.32,4.18,6.47],[7.1,8.65,3.85,8.2],[0,1.2,3.25,3.86],[2.0,3.8,3.25,3.86],[3.7,5.0,3.2,4.3],
  [0,0.15,0,0.15],[4.25,4.4,0,0.15],[8.5,8.65,0,0.15],[0,0.15,3.45,3.6],[4.25,4.4,3.45,3.6],[8.5,8.65,3.45,3.6]];
 const inStair=(x,z)=>ET2&&x>-1.0&&x<-0.2&&z>0.1&&z<3.62;
 const inUpper=(x,z)=>(x>-0.98&&x<4.4&&z>-0.12&&z<0.42)||(x>4.3&&x<8.55&&z>-0.12&&z<3.55);
 const stairY=z=>-0.2+Math.max(0,Math.min(1,(3.55-z)/3.4))*3.05;
-function walkBlocked(x,z){if(inStair(x,z))return false;if(WALK.lvl===1)return !inUpper(x,z);return blocked(x,z)}
+function walkBlocked(x,z){if(inStair(x,z))return false;if(WALK.lvl===1)return !inUpper(x,z)||!!(window.__objHit&&window.__objHit(x,z,.22));return blocked(x,z)}
 const SHB=[[5.95,6.4,0.0,3.5],[6.3,8.45,0.0,0.15],[8.35,8.45,0.0,3.5],[6.3,6.55,3.33,3.5],[7.45,8.45,3.33,3.5],[7.72,8.45,0.0,1.6],[6.45,7.55,0.0,0.9],[7.8,8.45,1.95,2.8],[7.55,8.35,2.8,3.4]],DOORB=[6.55,7.45,3.33,3.5],STAIRB=[-1.04,-0.18,0.1,3.0];
-function blocked(x,z){if(x<-3.5||x>8.75||z<-0.15||z>8.5)return true;const r=.22,hit=b=>x>b[0]-r&&x<b[1]+r&&z>b[2]-r&&z<b[3]+r;if(BLK.some(hit))return true;if(ET2&&(SHB.some(hit)||(!DOOR&&hit(DOORB))||hit(STAIRB)))return true;return false}
+function blocked(x,z){if(x<-3.5||x>8.75||z<-0.15||z>8.5)return true;const r=.22,hit=b=>x>b[0]-r&&x<b[1]+r&&z>b[2]-r&&z<b[3]+r;if(BLK.some(hit))return true;if(window.__objHit&&window.__objHit(x,z,r))return true;if(ET2&&(SHB.some(hit)||(!DOOR&&hit(DOORB))||hit(STAIRB)))return true;return false}
 const WATER=-0.1,FLOOR=-1.35,SEATP={x:3.59,y:-1.3,z:4.41},SEATYAW=2.356,CASCP=new THREE.Vector3(3.79,0.6,4.21);
 WALK.state='walk';WALK.anim=null;WALK.act=null;WALK.lvl=0;
 function inSeatZone(x,z){const lz=(-(x-4)+(z-4))*0.7071,lx=((x-4)+(z-4))*0.7071;return lz<0.9&&Math.abs(lx)<0.6}
@@ -780,6 +774,9 @@ function onMsg(m){if(!m||typeof m!=='object'||!m.t)return;
   const nn=String(m.n||'').slice(0,18);if(nn&&nn!==r.n){r.n=nn;r.g.remove(r.lb);r.lb=labelSprite(nn);r.g.add(r.lb);netUI()}
   const first=!r.s;if(first){r.g.position.set(+m.x||0,+m.y||0,+m.z||0);r.prevY=+m.y||0}r.tx=+m.x||0;r.ty=+m.y||0;r.tz=+m.z||0;if(m.fu!==undefined&&r.fu!==m.fu){if(r.fu!==undefined||m.fu)setFire(!!m.fu,false);r.fu=m.fu}r.yaw=+m.a||0;r.s=m;r.last=performance.now();if(first)netUI()}
  else if(m.t==='fire')setFire(!!m.on,false);
+ else if(m.t==='obj'&&m.o&&['add','upd','del'].includes(m.op)){if(!(HOLDO&&HOLDO.id===m.o.id))objOp(m.op,m.o,false)}
+ else if(m.t==='objs'&&Array.isArray(m.list)){loadObjs(m.list);if(m.mats)Object.entries(m.mats).forEach(([k,c])=>setMat(k,c,false))}
+ else if(m.t==='mat')setMat(String(m.k),m.c,false);
  else if(m.t==='door')setDoor(!!m.open,false);
  else if(m.t==='chat')chatAdd(String(m.n||'Invitado').slice(0,18),String(m.m||'').slice(0,200));
  else if(m.t==='bye')delRemote(m.id);
@@ -807,7 +804,7 @@ async function goLive(room,name){room=String(room).toUpperCase().replace(/[^A-Z0
  let peer,host=false;try{peer=await start(true);host=true}catch(e){if(e&&e.type==='unavailable-id')peer=await start(false);else throw e}
  ME.id=peer.id;NET={room,mode:host?'host':'client',peer,conns:new Map(),prox:true,mic:null,calls:new Map(),roster:[]};
  const relay=(o,ex)=>NET.conns.forEach((c,pid)=>{if(pid!==ex&&c.open)c.send(o)});
- if(host){NET.send=o=>relay(o);peer.on('connection',c=>{c.on('open',()=>{NET.conns.set(c.peer,c);sendRoster()});c.on('data',m=>{onMsg(m);relay(m,c.peer)});c.on('close',()=>{if(!NET)return;NET.conns.delete(c.peer);relay({t:'bye',id:c.peer});delRemote(c.peer);sendRoster()})})}
+ if(host){NET.send=o=>relay(o);peer.on('connection',c=>{c.on('open',()=>{NET.conns.set(c.peer,c);sendRoster();try{c.send({t:'objs',list:serObjs(),mats:MATS})}catch(e){}});c.on('data',m=>{onMsg(m);relay(m,c.peer)});c.on('close',()=>{if(!NET)return;NET.conns.delete(c.peer);relay({t:'bye',id:c.peer});delRemote(c.peer);sendRoster()})})}
  else{const c=peer.connect(hostId,{reliable:true});NET.send=o=>{if(c.open)c.send(o)};c.on('data',m=>onMsg(m));
   c.on('close',()=>{if(!NET||NET.peer!==peer)return;chatAdd('Sistema','Se fue el anfitrión de la sala. Reconectando…');const n=ME.n;stopLive(true);setTimeout(()=>goLive(room,n).catch(netErr),800+Math.random()*2500)})}
  peer.on('call',call=>{call.answer(NET&&NET.mic?NET.mic:undefined);call.sending=!!(NET&&NET.mic);hookCall(call)});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
@@ -851,7 +848,7 @@ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(){requestAnimationFrame(loop);
  if(goal){C.position.lerp(goal.p,red?1:0.08);O.target.lerp(goal.t,red?1:0.08);if(C.position.distanceTo(goal.p)<0.02)goal=null}
  if(!red){waterT.offset.y+=0.02;poolT.offset.x+=0.0008;vuelo(performance.now()/1000);const tt=performance.now()/1500;RIP.forEach(r=>{const t=(tt+r.userData.ph)%1;r.scale.setScalar(1+t*0.6);r.material.opacity=0.5*(1-t)})}
- if(++FRN%3===0)R.shadowMap.needsUpdate=true;if(WALK.mode)walkStep();else O.update();audioStep();fireStep();if(NET||REM.size)netStep();R.render(S,C);if(sysOn)placeMk()}
+ if(++FRN%3===0)R.shadowMap.needsUpdate=true;if(WALK.mode)walkStep();else O.update();audioStep();fireStep();editorStep();if(NET||REM.size)netStep();R.render(S,C);if(sysOn)placeMk()}
 function mergeStatic(par,ex){const groups=new Map();par.children.slice().forEach(o=>{if(!o.isMesh||o.isInstancedMesh||ex.has(o)||Array.isArray(o.material)||o.material.transparent||o.userData.keep)return;const g=o.geometry;if(!g||!g.attributes.position)return;o.updateMatrix();
   if(par===S){const p=o.position;if(p.x>3.0&&p.x<6.1&&p.z>2.8&&p.z<7.0)return}const key=o.material.uuid+(o.castShadow?'s':'')+(g.attributes.uv?'u':'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
  groups.forEach(list=>{if(list.length<2)return;let n=0;const parts=list.map(o=>{const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrix);if(!g.attributes.normal)g.computeVertexNormals();n+=g.attributes.position.count;return g});
@@ -859,6 +856,120 @@ function mergeStatic(par,ex){const groups=new Map();par.children.slice().forEach
   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(P,3));bg.setAttribute('normal',new THREE.BufferAttribute(N,3));if(U)bg.setAttribute('uv',new THREE.BufferAttribute(U,2));bg.computeBoundingSphere();
   const m=new THREE.Mesh(bg,list[0].material);m.castShadow=list[0].castShadow;m.receiveShadow=true;par.add(m);list.forEach(o=>par.remove(o))})}
 {const ex=new Set([GROUND,DECKR,BIG,wat]);const visit=o=>{if(o===AV||o===SYS||o===NG||o===FG||o===DOORG||o.userData.nomerge||o.isCamera)return;if(o.isScene||o.isGroup)mergeStatic(o,ex);o.children.slice().forEach(c=>{if(!c.isMesh)visit(c)})};visit(S);R.shadowMap.needsUpdate=true}
+
+
+// ===== editor: muebles y cosas que se crean, se mueven y se cambian =====
+const EDG=new THREE.Group();EDG.userData.nomerge=true;S.add(EDG);
+const OBJS=new Map();var HOLDO=null,AISAMPLE=null;
+const CM=c=>new THREE.MeshStandardMaterial({color:c,roughness:.75});
+const COLN={rojo:0xc0392b,roja:0xc0392b,azul:0x2f6fa8,celeste:0x7fc4e8,verde:0x5e8f3a,amarillo:0xf2c94c,amarilla:0xf2c94c,naranja:0xe8862a,blanco:0xf2efe8,blanca:0xf2efe8,negro:0x222222,negra:0x222222,gris:0x8a8f94,marron:0x7a5236,'marrón':0x7a5236,madera:0xb98d63,beige:0xe4d6b8,rosa:0xe48ab0,violeta:0x8b78b8,terracota:0xc9764a,turquesa:0x2bb5b0};
+function mkE(geo,m,g,x,y,z,sh=true){const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);me.castShadow=sh;me.receiveShadow=true;g.add(me);return me}
+const bxE=(g,w,h,d,m,x,y,z)=>mkE(new THREE.BoxGeometry(w,h,d),m,g,x,y,z);
+const cyE=(g,r1,r2,h,m,x,y,z,n=16)=>mkE(new THREE.CylinderGeometry(r1,r2,h,n),m,g,x,y,z);
+const CAT={
+ silla:{n:'silla',al:['silla','sillas'],fp:[.5,.5],b:(g,c)=>{const m=CM(c||0xb98d63);bxE(g,.46,.05,.46,m,0,.45,0);bxE(g,.46,.45,.05,m,0,.7,.21);[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]].forEach(([x,z])=>bxE(g,.04,.45,.04,M.dark,x,.22,z))}},
+ sillon:{n:'sillón',al:['sillon','sillón','butaca','sofa','sofá'],fp:[.85,.8],b:(g,c)=>{const m=CM(c||0xe8e0d0);bxE(g,.85,.3,.8,M.wood,0,.15,0);bxE(g,.75,.14,.65,m,0,.37,.03);bxE(g,.85,.45,.14,m,0,.6,.33);bxE(g,.12,.3,.75,m,-.36,.52,0);bxE(g,.12,.3,.75,m,.36,.52,0)}},
+ mesa:{n:'mesa',al:['mesa','mesita alta'],fp:[.9,.9],b:(g,c)=>{const m=CM(c||0xb98d63);bxE(g,.9,.05,.9,m,0,.74,0);[[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].forEach(([x,z])=>bxE(g,.05,.72,.05,M.dark,x,.36,z))}},
+ mesa_redonda:{n:'mesa redonda',al:['mesa redonda'],fp:[1,1],b:(g,c)=>{cyE(g,.5,.5,.05,CM(c||0xb98d63),0,.74,0,28);cyE(g,.04,.05,.72,M.dark,0,.36,0);cyE(g,.25,.28,.03,M.dark,0,.015,0)}},
+ mesa_comedor:{n:'mesa del comedor',al:['mesa larga','mesa del comedor','mesa comedor'],fp:[3.5,2.05],b:(g,c)=>{const m=CM(c||0xb98d63);bxE(g,3.2,.06,.75,m,0,.75,0);[-1.45,0,1.4].forEach(x=>{bxE(g,.08,.72,.08,M.dark,x,.36,-.24);bxE(g,.08,.72,.08,M.dark,x,.36,.24)});[-.85,.85].forEach(z=>{bxE(g,3.5,.05,.35,M.wood,0,.445,z);[-1.6,0,1.6].forEach(x=>bxE(g,.06,.42,.25,M.dark,x,.21,z))})}},
+ banco:{n:'banco',al:['banco','banca'],fp:[1.6,.4],b:(g,c)=>{bxE(g,1.6,.05,.38,CM(c||0xb98d63),0,.45,0);[-.7,.7].forEach(x=>bxE(g,.06,.43,.3,M.dark,x,.21,0))}},
+ camastro:{n:'camastro',al:['camastro','reposera','silleta','tumbona','reposeras','camastros'],fp:[.7,2.0],b:(g,c)=>{const cu=CM(c||0xe8e0d0);bxE(g,.7,.08,2,M.wood,0,.26,0);[[-.3,-.9],[.3,-.9],[-.3,.9],[.3,.9]].forEach(([x,z])=>bxE(g,.06,.22,.06,M.dark,x,.11,z));bxE(g,.64,.08,1.32,cu,0,.34,.31);const bk=new THREE.Group();bk.position.set(0,.32,-.32);bk.rotation.x=-.75;g.add(bk);bxE(bk,.66,.05,.7,M.wood,0,0,-.35);bxE(bk,.62,.08,.66,cu,0,.065,-.35)}},
+ mesita:{n:'mesita',al:['mesita','mesa auxiliar','mesa chica'],fp:[.4,.4],b:(g,c)=>{cyE(g,.2,.2,.04,CM(c||0xb98d63),0,.45,0,18);cyE(g,.04,.06,.43,M.dark,0,.22,0,8)}},
+ puff:{n:'puff',al:['puff','puf','pouf','puffs'],fp:[.6,.6],b:(g,c)=>{const m=CM(c||0xc9764a);cyE(g,.3,.32,.38,m,0,.19,0,20);const t=new THREE.Mesh(new THREE.SphereGeometry(.3,20,8,0,Math.PI*2,0,Math.PI/2),m);t.scale.y=.25;t.position.y=.38;g.add(t)}},
+ mesa_ratona:{n:'mesa ratona',al:['mesa ratona','mesa baja','ratona'],fp:[.84,.84],b:(g,c)=>{cyE(g,.42,.38,.32,CM(c||0xb98d63),0,.16,0,24)}},
+ alfombra:{n:'alfombra',al:['alfombra'],fp:null,b:(g,c)=>{const r=new THREE.Mesh(new THREE.CircleGeometry(1.35,32),CM(c||0xd9cdb4));r.rotation.x=-Math.PI/2;r.position.y=.006;r.receiveShadow=true;g.add(r)}},
+ maceta:{n:'maceta',al:['maceta','macetero','planta','plantas','macetas'],fp:[.6,.6],b:(g,c)=>{cyE(g,.3,.21,.52,CM(c||0xb5653a),0,.26,0,18);tuft(0,0,.52,1.4,grassM2,g)}},
+ maceta_olivo:{n:'olivo en maceta',al:['olivo','arbolito','maceta con olivo','olivo en maceta'],fp:[.8,.8],b:(g,c)=>{const s=1.15;cyE(g,.38*s,.26*s,.65*s,CM(c||0xb5653a),0,.325*s,0,18);const tr=cyE(g,.04,.07,1.2,trunkM,0,.65*s+.6,0,7);tr.rotation.z=.12;const o=new THREE.MeshStandardMaterial({color:0x8a9a7c,roughness:.9,flatShading:true});for(let k=0;k<6;k++)mkE(new THREE.IcosahedronGeometry(rnd(.3,.42),1),o,g,rnd(-.35,.35),.65*s+rnd(1.25,1.65),rnd(-.35,.35))}},
+ sombrilla:{n:'sombrilla',al:['sombrilla','parasol'],fp:[.2,.2],b:(g,c)=>{cyE(g,.03,.03,2.3,M.dark,0,1.15,0,8);const cn=mkE(new THREE.ConeGeometry(1.25,.45,10,1,true),new THREE.MeshStandardMaterial({color:c||0xe8e0d0,roughness:.8,side:THREE.DoubleSide}),g,0,2.15,0);cyE(g,.25,.28,.06,M.dark,0,.03,0)}},
+ fogon:{n:'fogón',al:['fogon','fogón','fogonero','fuego'],fp:[1.1,1.1],b:(g,c)=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2;mkE(new THREE.DodecahedronGeometry(.16,0),rockM,g,Math.cos(a)*.48,.12,Math.sin(a)*.48)}const em=new THREE.MeshStandardMaterial({color:0x220800,emissive:0xff5010,emissiveIntensity:1.6});cyE(g,.36,.36,.04,em,0,.05,0,20);for(let i=0;i<5;i++){const lg=cyE(g,.04,.05,.6,M.dark,0,.12,0,6);lg.rotation.z=Math.PI/2;lg.rotation.y=i*1.2}}},
+ parlante:{n:'parlante',al:['parlante','parlantes','musica','música','bafle'],fp:[.35,.35],b:(g,c)=>{bxE(g,.32,.55,.3,CM(c||0x222222),0,.275,0);cyE(g,.1,.1,.02,M.dark,0,.36,-.16).rotation.x=Math.PI/2;cyE(g,.05,.05,.02,M.dark,0,.16,-.16).rotation.x=Math.PI/2}},
+ conservadora:{n:'conservadora',al:['conservadora','heladerita','cooler','hielera'],fp:[.6,.4],b:(g,c)=>{bxE(g,.6,.4,.4,CM(c||0x2f6fa8),0,.2,0);bxE(g,.62,.06,.42,CM(0xf2efe8),0,.43,0)}},
+ farol:{n:'farol',al:['farol','lampara','lámpara','luz','poste de luz'],fp:[.25,.25],b:(g,c)=>{cyE(g,.035,.045,2.2,M.dark,0,1.1,0,8);mkE(new THREE.SphereGeometry(.13,14,10),new THREE.MeshStandardMaterial({color:0xfff1c8,emissive:0xffd28a,emissiveIntensity:1.2}),g,0,2.25,0)}},
+ arbol:{n:'árbol',al:['arbol','árbol','arboles','árboles'],fp:[.5,.5],b:(g,c)=>{cyE(g,.1,.16,2.2,trunkM,0,1.1,0,8);const m=new THREE.MeshStandardMaterial({color:c||0x5e8a3a,roughness:.9,flatShading:true});for(let k=0;k<5;k++)mkE(new THREE.IcosahedronGeometry(rnd(.6,.9),1),m,g,rnd(-.5,.5),2.4+rnd(0,.8),rnd(-.5,.5))}},
+ palmera:{n:'palmera',al:['palmera','butia','butiá','palma'],fp:[.6,.6],b:(g,c)=>butia(0,0,0,.9,g)},
+ caja:{n:'caja',al:['caja','cubo','bloque','mueble'],fp:[.8,.8],b:(g,c,o)=>{const w=o.w||.8,h=o.h||.8,d=o.d||.8;bxE(g,w,h,d,CM(c||0xb98d63),0,h/2,0)}}
+};
+const ALIAS=[];Object.entries(CAT).forEach(([k,v])=>v.al.forEach(a=>ALIAS.push([a,k])));ALIAS.sort((a,b)=>b[0].length-a[0].length);
+function groundAt(x,z,lvl){if(lvl===1)return 2.85;return z<3.65?-0.2:0}
+function inPoolXZ(x,z){return x>0.2&&x<4.0&&z>4&&z<6.3}
+function buildObj(o){const def=CAT[o.type];if(!def)return null;const g=new THREE.Group();def.b(g,o.color!=null?o.color:null,o);g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
+function placeObj(o){const g=o.g;g.position.set(o.x,groundAt(o.x,o.z,o.lvl),o.z);g.rotation.y=o.ry||0;const s=o.s||1;g.scale.set(s,s,s)}
+function objOp(op,d,send){if(op==='add'){if(!CAT[d.type])return null;if(OBJS.has(d.id))objOp('del',{id:d.id},false);const o={id:d.id||('o'+Math.random().toString(36).slice(2,8)),type:d.type,x:+d.x||0,z:+d.z||0,ry:+d.ry||0,s:Math.min(3,Math.max(.3,+d.s||1)),lvl:d.lvl?1:0,color:d.color!=null?d.color:null,w:d.w,h:d.h,d:d.d};o.g=buildObj(o);EDG.add(o.g);placeObj(o);OBJS.set(o.id,o);d=o}
+ else if(op==='upd'){const o=OBJS.get(d.id);if(!o)return null;['x','z','ry','s','lvl'].forEach(k=>{if(d[k]!=null)o[k]=+d[k]});if(d.color!==undefined&&d.color!==o.color){o.color=d.color;EDG.remove(o.g);o.g=buildObj(o);EDG.add(o.g)}placeObj(o);d=o}
+ else if(op==='del'){const o=OBJS.get(d.id);if(!o)return null;EDG.remove(o.g);OBJS.delete(d.id);if(HOLDO===o)HOLDO=null}
+ R.shadowMap.needsUpdate=true;saveObjs();if(send&&NET)try{NET.send({t:'obj',op,o:ser(d)})}catch(e){}return d}
+const ser=o=>({id:o.id,type:o.type,x:+(+o.x).toFixed(3),z:+(+o.z).toFixed(3),ry:+(+(o.ry||0)).toFixed(3),s:o.s||1,lvl:o.lvl||0,color:o.color??null,w:o.w,h:o.h,d:o.d});
+const serObjs=()=>[...OBJS.values()].map(ser);
+let saveT=0;function saveObjs(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('sbuq-objs-v1',JSON.stringify({list:serObjs(),mats:MATS}))}catch(e){}},400)}
+function loadObjs(list){[...OBJS.keys()].forEach(id=>objOp('del',{id},false));(list||[]).forEach(d=>objOp('add',d,false))}
+const DEFAULTS=()=>[{type:'mesa_comedor',x:2.0,z:1.575},{type:'camastro',x:-3.25,z:2.3,ry:0},{type:'camastro',x:-2.2,z:2.3,ry:0},{type:'mesita',x:-2.72,z:1.6},{type:'alfombra',x:-1.7,z:5.6},{type:'mesa_ratona',x:-1.7,z:5.6},{type:'puff',x:-1.7,z:4.75,color:0xc9764a},{type:'puff',x:-0.9,z:5.95,color:0xe4dccb},{type:'puff',x:-2.5,z:5.95,color:0x8c9a7a},{type:'puff',x:-1.7,z:6.5,color:0xc9764a},{type:'maceta_olivo',x:-3.15,z:4.1},{type:'maceta_olivo',x:-3.2,z:8.1},{type:'maceta',x:-3.25,z:6.1},{type:'maceta',x:-0.45,z:8.2}];
+// colores de materiales existentes
+const MATT={deck:[M.deck,'deck'],piedra:[M.stone,'piedra'],madera:[M.dark,'madera de la pérgola'],agua:[M.water,'agua'],cojines:[cushM,'almohadones'],galpon:[shM,'galpón'],mesada:[M.woodL,'mesadas']};
+const MATS={};const MAT0={};Object.entries(MATT).forEach(([k,[m]])=>MAT0[k]=m.color.getHex());
+function setMat(k,c,send){const t=MATT[k];if(!t)return false;c=c==null?MAT0[k]:c;t[0].color.setHex(c);MATS[k]=c;saveObjs();if(send&&NET)try{NET.send({t:'mat',k,c})}catch(e){}return true}
+function objHit(x,z,r){for(const o of OBJS.values()){if(o===HOLDO)continue;const fp=CAT[o.type].fp;if(!fp)continue;if((o.lvl||0)!==(WALK.lvl||0))continue;const s=o.s||1,c=Math.cos(o.ry||0),sn=Math.sin(o.ry||0),dx=x-o.x,dz=z-o.z,lx=dx*c-dz*sn,lz=dx*sn+dz*c;if(Math.abs(lx)<fp[0]*s/2+r&&Math.abs(lz)<fp[1]*s/2+r)return true}return false}
+window.__objHit=objHit;
+{let saved=null;try{saved=JSON.parse(localStorage.getItem('sbuq-objs-v1')||'null')}catch(e){}if(saved&&Array.isArray(saved.list)){loadObjs(saved.list);if(saved.mats)Object.entries(saved.mats).forEach(([k,c])=>setMat(k,c,false))}else loadObjs(DEFAULTS())}
+// agarrar, girar, soltar, borrar
+function fwd(){return [-Math.sin(WALK.yaw),-Math.cos(WALK.yaw)]}
+function nearObj(){const [fx,fz]=fwd(),px=WALK.x+fx*.7,pz=WALK.z+fz*.7;let best=null,bd=1.4;OBJS.forEach(o=>{if((o.lvl||0)!==(WALK.lvl||0))return;const d=Math.hypot(o.x-px,o.z-pz)-(CAT[o.type].fp?Math.max(...CAT[o.type].fp)*(o.s||1)/2:0.3);if(d<bd){bd=d;best=o}});return best}
+function grab(){if(HOLDO){dropObj();return}if(!WALK.mode)return;const o=nearObj();if(!o)return;HOLDO=o;HOLDO.hd=Math.max(1.0,(CAT[o.type].fp?Math.max(...CAT[o.type].fp)*(o.s||1)/2:0.3)+0.6);HOLDO.rel=(o.ry||0)-WALK.yaw}
+function dropObj(){const o=HOLDO;if(!o)return;if(inPoolXZ(o.x,o.z)){o.x=Math.min(o.x,0.0);}HOLDO=null;objOp('upd',{id:o.id,x:o.x,z:o.z,ry:o.ry,lvl:o.lvl},true)}
+function rotHeld(){if(HOLDO)HOLDO.rel+=Math.PI/4;else{const o=nearObj();if(o)objOp('upd',{id:o.id,ry:(o.ry||0)+Math.PI/4},true)}}
+function delHeld(){const o=HOLDO||nearObj();if(o){HOLDO=null;objOp('del',{id:o.id},true)}}
+let edT=0;
+function editorStep(){const gb=document.getElementById('grabbtn'),rb=document.getElementById('rotbtn'),db=document.getElementById('delbtn');
+ const can=WALK.mode&&WALK.state==='walk',near=can&&!HOLDO&&nearObj();gb.hidden=!(can&&(HOLDO||near));gb.textContent=HOLDO?'Soltar':'Agarrar '+(near?CAT[near.type].n:'');rb.hidden=db.hidden=!HOLDO;
+ if(HOLDO){const o=HOLDO,[fx,fz]=fwd();o.x=WALK.x+fx*o.hd;o.z=WALK.z+fz*o.hd;o.ry=WALK.yaw+o.rel;o.lvl=WALK.lvl||0;o.g.position.set(o.x,groundAt(o.x,o.z,o.lvl)+.12,o.z);o.g.rotation.y=o.ry;
+  const now=performance.now();if(NET&&now-edT>150){edT=now;try{NET.send({t:'obj',op:'upd',o:ser(o)})}catch(e){}}}}
+// chat para crear y cambiar cosas
+const ail=document.getElementById('ailog'),aii=document.getElementById('aiin');let AIH=[];
+function aiSay(who,txt){const d=document.createElement('div');d.className=who==='yo'?'me':'ai';d.textContent=txt;ail.appendChild(d);ail.scrollTop=ail.scrollHeight;while(ail.children.length>60)ail.firstChild.remove()}
+function colorFrom(s){if(s==null)return null;if(typeof s==='number')return s;s=String(s).toLowerCase().trim();if(COLN[s]!=null)return COLN[s];const m=s.match(/^#?([0-9a-f]{6})$/);return m?parseInt(m[1],16):null}
+function typeFrom(s){s=String(s||'').toLowerCase();if(CAT[s])return s;for(const [a,k] of ALIAS)if(s.includes(a))return k;return null}
+function spotAhead(dist){const [fx,fz]=fwd();let x=WALK.mode?WALK.x+fx*dist:1.5,z=WALK.mode?WALK.z+fz*dist:7.3;if(inPoolXZ(x,z)){z=6.9}return [x,z]}
+const TOOLS={
+ ver_escena:()=>({jugador:{x:+WALK.x.toFixed(2),z:+WALK.z.toFixed(2),mirando_grados:Math.round(WALK.yaw*180/Math.PI),nivel:WALK.lvl||0,paseando:!!WALK.mode},objetos:serObjs().map(o=>({id:o.id,tipo:o.type,x:o.x,z:o.z,rot_grados:Math.round(o.ry*180/Math.PI),escala:o.s})),tipos:Object.keys(CAT),materiales:Object.keys(MATT),etapa2:ET2,fuego:FIRE}),
+ agregar:i=>{const t=typeFrom(i.tipo);if(!t)throw new Error('tipo desconocido: '+i.tipo);let x=i.x,z=i.z;if(x==null||z==null)[x,z]=spotAhead(1.6+(i.n||0)*0.8);if(inPoolXZ(x,z))throw new Error('no se puede poner dentro de la piscina');const o=objOp('add',{type:t,x,z,ry:(i.rot_grados||0)*Math.PI/180,s:i.escala||1,color:colorFrom(i.color),w:i.ancho,h:i.alto,d:i.profundidad,lvl:i.nivel===1?1:0},true);return {id:o.id,x:+o.x.toFixed(2),z:+o.z.toFixed(2)}},
+ mover:i=>{const o=OBJS.get(i.id);if(!o)throw new Error('no existe '+i.id);const x=i.x!=null?+i.x:o.x+(+i.dx||0),z=i.z!=null?+i.z:o.z+(+i.dz||0);if(inPoolXZ(x,z))throw new Error('ese lugar es la piscina');objOp('upd',{id:o.id,x,z,ry:i.rot_grados!=null?i.rot_grados*Math.PI/180:o.ry,s:i.escala!=null?i.escala:o.s,color:i.color!==undefined?colorFrom(i.color):o.color},true);return {ok:true}},
+ borrar:i=>{if(!OBJS.has(i.id))throw new Error('no existe '+i.id);objOp('del',{id:i.id},true);return {ok:true}},
+ color_material:i=>{const k=String(i.material||'').toLowerCase().replace('ó','o');const c=i.color==='original'?null:colorFrom(i.color);if(i.color!=='original'&&c==null)throw new Error('color no válido');if(!setMat(k,c,true))throw new Error('material desconocido');return {ok:true}},
+ opcion:i=>{const n=String(i.nombre||''),v=i.valor;if(n==='etapa2')setET2(!!v);else if(n==='fuego')setFire(!!v,true);else if(n==='cascada'&&CAS[v])cas(v);else if(n==='luz'){mode={dia:0,'día':0,atardecer:1,noche:2}[v]??0;tod.textContent='Luz: '+MODES[mode];sky()}else throw new Error('opción desconocida');return {ok:true}},
+ restaurar:()=>{loadObjs(DEFAULTS());Object.keys(MATT).forEach(k=>setMat(k,null,false));if(NET)try{NET.send({t:'objs',list:serObjs(),mats:MATS})}catch(e){}return {ok:true}}
+};
+const AITOOLS=[
+ {name:'ver_escena',description:'Devuelve la posición del jugador, los objetos movibles con id/tipo/posición, los tipos disponibles y los materiales que se pueden recolorear.',inputSchema:{type:'object',properties:{}},execute:()=>TOOLS.ver_escena()},
+ {name:'agregar',description:'Agrega un objeto. tipo: uno de los tipos disponibles (silla, sillon, mesa, mesa_redonda, mesa_comedor, banco, camastro, mesita, puff, mesa_ratona, alfombra, maceta, maceta_olivo, sombrilla, fogon, parlante, conservadora, farol, arbol, palmera, caja). Sin x/z lo pone delante del jugador. color: nombre en español o #rrggbb. caja acepta ancho/alto/profundidad en metros.',inputSchema:{type:'object',properties:{tipo:{type:'string'},x:{type:'number'},z:{type:'number'},rot_grados:{type:'number'},escala:{type:'number'},color:{type:'string'},ancho:{type:'number'},alto:{type:'number'},profundidad:{type:'number'},nivel:{type:'number'},n:{type:'number',description:'índice si agregás varios, para separarlos'}},required:['tipo']},execute:i=>TOOLS.agregar(i)},
+ {name:'mover',description:'Mueve, gira, escala o cambia el color de un objeto por id. Usá x/z absolutos o dx/dz relativos en metros.',inputSchema:{type:'object',properties:{id:{type:'string'},x:{type:'number'},z:{type:'number'},dx:{type:'number'},dz:{type:'number'},rot_grados:{type:'number'},escala:{type:'number'},color:{type:'string'}},required:['id']},execute:i=>TOOLS.mover(i)},
+ {name:'borrar',description:'Borra un objeto por id.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:i=>TOOLS.borrar(i)},
+ {name:'color_material',description:'Cambia el color de un material fijo: deck, piedra, madera, agua, cojines, galpon, mesada. color "original" lo vuelve atrás.',inputSchema:{type:'object',properties:{material:{type:'string'},color:{type:'string'}},required:['material','color']},execute:i=>TOOLS.color_material(i)},
+ {name:'opcion',description:'Cambia una opción: etapa2 (true/false), fuego (true/false), cascada (rocas|muro|lamina), luz (dia|atardecer|noche).',inputSchema:{type:'object',properties:{nombre:{type:'string'},valor:{}},required:['nombre','valor']},execute:i=>TOOLS.opcion(i)},
+ {name:'restaurar',description:'Vuelve los muebles y colores al diseño original.',inputSchema:{type:'object',properties:{}},execute:()=>TOOLS.restaurar()}];
+const AIBRIEF=`Sos el asistente de diseño dentro de un modelo 3D de un patio en Uruguay (quincho con pérgola, piscina con cascada, barra y parrillero). Coordenadas en metros: X crece hacia la derecha (pérgola de X=0 a 8.65; parrillero X 7.2–8.6; deck lateral X -3.6 a 0), Z crece hacia el frente (fondo de la pérgola Z=0, frente de la pérgola Z=3.65, piscina X 0.2–4.0 Z 4–6.3, barra X 4.3–5.3 Z 4.2–6.4, deck del frente hasta Z 8.6). El piso de la pérgola y la parte trasera del deck lateral están 20 cm más bajos (se ajusta solo). No pongas cosas dentro de la piscina ni encima de la barra o el parrillero. Usá las herramientas para mirar la escena y hacer lo que pidan; si piden "acá" o "delante mío" no pases x/z. Después de actuar respondé en una o dos frases, en español rioplatense, sin tecnicismos.`;
+const plu=(n,c)=>c>1?n.split(' ').map((w,i)=>i?w:(/[aeiou]$/.test(w)?w+'s':w.replace('ó','o')+'es')).join(' '):n;
+function localParse(t){const s=t.toLowerCase();const num=(s.match(/\b(\d+)\b/)||[])[1];const cnt=Math.min(8,+num||((/\b(dos)\b/.test(s)&&2)||(/\b(tres)\b/.test(s)&&3)||(/\b(cuatro)\b/.test(s)&&4)||1));
+ let col=null;for(const k in COLN)if(new RegExp('\\b'+k+'s?\\b').test(s)){col=k;break}
+ const ty=typeFrom(s);
+ if(/restaur|como estaba|original/.test(s)&&!/color|pint/.test(s)){TOOLS.restaurar();return 'Listo, volví todo al diseño original.'}
+ if(/pint|color|cambi.*(deck|piedra|madera|agua|almohad|cojin|galp|mesada)/.test(s)){const mk2=/deck/.test(s)?'deck':/piedra/.test(s)?'piedra':/madera|p[eé]rgola/.test(s)?'madera':/agua|piscina/.test(s)?'agua':/almohad|cojin/.test(s)?'cojines':/galp/.test(s)?'galpon':/mesada/.test(s)?'mesada':null;if(mk2&&(col||/original/.test(s))){TOOLS.color_material({material:mk2,color:col||'original'});return `Listo, ${MATT[mk2][1]} ${col?'en '+col:'como estaba'}.`}}
+ if(/noche/.test(s)){TOOLS.opcion({nombre:'luz',valor:'noche'});return 'Pasé a la noche.'}if(/atardecer/.test(s)){TOOLS.opcion({nombre:'luz',valor:'atardecer'});return 'Atardecer.'}if(/\bd[ií]a\b/.test(s)&&/luz|pon|pas/.test(s)){TOOLS.opcion({nombre:'luz',valor:'dia'});return 'De día.'}
+ if(/etapa ?2/.test(s)){TOOLS.opcion({nombre:'etapa2',valor:!/sac|ocult|apag|sin/.test(s)});return 'Hecho.'}
+ if(ty&&/(borr|sac|quit|elimin)/.test(s)){const [px,pz]=[WALK.x,WALK.z];const list=[...OBJS.values()].filter(o=>o.type===ty).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz));if(!list.length)return 'No encontré '+CAT[ty].n+'.';list.slice(0,cnt).forEach(o=>objOp('del',{id:o.id},true));return `Saqué ${cnt>1?cnt+' ':''}${CAT[ty].n}.`}
+ if(ty&&/(mov|corr|llev|gir|rot)/.test(s)){const list=[...OBJS.values()].filter(o=>o.type===ty).sort((a,b)=>Math.hypot(a.x-WALK.x,a.z-WALK.z)-Math.hypot(b.x-WALK.x,b.z-WALK.z));const o=list[0];if(!o)return 'No encontré '+CAT[ty].n+'.';const m=+(s.match(/(\d+(?:[.,]\d+)?)\s*(m|metro)/)||[])[1]?.replace(',','.')||1;let dx=0,dz=0;if(/izquierda/.test(s))dx=-m;if(/derecha/.test(s))dx=m;if(/adelante|frente/.test(s))dz=m;if(/atr[aá]s|fondo/.test(s))dz=-m;if(/ac[aá]|aqu[ií]|delante m[ií]o/.test(s)){const [x,z]=spotAhead(1.5);TOOLS.mover({id:o.id,x,z});return 'Te lo traje.'}if(/gir|rot/.test(s)){TOOLS.mover({id:o.id,rot_grados:Math.round((o.ry||0)*180/Math.PI)+(+(s.match(/(\d+)\s*grad/)||[])[1]||90)});return 'Girado.'}if(!dx&&!dz)return 'Decime para dónde (izquierda, derecha, adelante, atrás) o "traelo acá".';TOOLS.mover({id:o.id,dx,dz});return 'Movido.'}
+ if(ty){for(let i=0;i<cnt;i++)TOOLS.agregar({tipo:ty,color:col,n:i});return `Agregué ${cnt>1?cnt+' ':''}${plu(CAT[ty].n,cnt)}${col?' ('+col+')':''} delante tuyo. Con el botón Agarrar lo movés.`}
+ return 'Sin Claude en esta versión entiendo pedidos simples: "agregá 2 sillas rojas", "sacá la sombrilla", "mové el puff 1 metro a la izquierda", "pintá el deck de gris", "poné la noche". Tipos: '+Object.values(CAT).map(c=>c.n).join(', ')+'.'}
+async function aiSend(){const t=aii.value.trim();if(!t)return;aii.value='';aiSay('yo',t);
+ if(!AISAMPLE){try{aiSay('ai',localParse(t))}catch(e){aiSay('ai','No pude: '+e.message)}return}
+ const msgs=[...AIH,{role:'user',content:(AIH.length?'':AIBRIEF+'\n\n')+t}];const d=document.createElement('div');d.className='ai';d.textContent='…';ail.appendChild(d);
+ try{const r=await AISAMPLE(msgs,{tools:AITOOLS,cache:false,onText:({text})=>{d.textContent=text||'…';ail.scrollTop=ail.scrollHeight}});d.textContent=r.text||'Listo.';AIH=[...msgs,{role:'assistant',content:r.text||'Listo.'}].slice(-12)}
+ catch(e){if(e&&e.code==='not_granted'){AISAMPLE=null;d.textContent=localParse(t)}else d.textContent=e&&e.code==='rate_limited'?'Claude está ocupado, probá en un ratito.':'No pude ('+(e&&(e.message||e.code))+').'}}
+aii.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();aiSend()}if(e.key==='Escape')aii.blur()});
+document.getElementById('aisend').addEventListener('click',aiSend);
+document.getElementById('aibtn').addEventListener('click',()=>{const p=document.getElementById('aipanel');p.hidden=!p.hidden;document.getElementById('aibtn').classList.toggle('on',!p.hidden);if(!p.hidden){if(!ail.children.length)aiSay('ai',AISAMPLE?'Hola, soy Claude. Pedime muebles, mover cosas o cambiar colores: "poné una sombrilla al lado de los camastros", "pintá el deck más oscuro".':'Pedime cosas para el patio: "agregá 2 sillas rojas", "sacá la sombrilla", "pintá el deck de gris". También podés agarrar y soltar cosas con el botón Agarrar mientras paseás.');aii.focus()}});
+document.getElementById('aiclose').addEventListener('click',()=>{document.getElementById('aipanel').hidden=true;document.getElementById('aibtn').classList.remove('on')});
+document.getElementById('grabbtn').addEventListener('click',grab);document.getElementById('rotbtn').addEventListener('click',rotHeld);document.getElementById('delbtn').addEventListener('click',delHeld);
+addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;if(!WALK.mode)return;const k=e.key.toLowerCase();if(k==='g'&&!e.repeat)grab();if(k==='r'&&!e.repeat)rotHeld();if((k==='delete'||k==='backspace')&&HOLDO)delHeld()});
+if(window.claude&&claude.use)claude.use('sample').then(sm=>{if(sm)AISAMPLE=sm}).catch(()=>{});
 
 // ===== menú único =====
 {const dr=document.getElementById('drawer'),$=id=>document.getElementById(id);
@@ -869,8 +980,9 @@ function mergeStatic(par,ex){const groups=new Map();par.children.slice().forEach
  sec('Cascada',[...document.querySelectorAll('nav button[data-c]')]);
  const pz=$('pz');pz.hidden=false;const h2=document.createElement('h3');h2.textContent='Paisajismo';dr.appendChild(h2);dr.appendChild(pz);
  sec('Paseo',[document.querySelector('nav button[data-w=fp]'),document.querySelector('nav button[data-w=tp]'),$('wbir'),$('wfas'),$('wout')]);
+ const rb=$('restobj');rb.hidden=false;rb.addEventListener('click',()=>TOOLS.restaurar());sec('Muebles',[rb]);
  sec('En vivo',[$('livebtn'),$('lcopy'),$('lmic'),$('lprox'),$('lexit')]);
- const tip=document.createElement('p');tip.className='tip';tip.textContent='Paseo: joystick o WASD para caminar, arrastrá para mirar, Shift corre. Espacio hace la acción que aparece en el botón naranja (bomba, cascada, fuego, puerta, barra). B birra, F faso. M abre este menú.';dr.appendChild(tip);
+ const tip=document.createElement('p');tip.className='tip';tip.textContent='Paseo: joystick o WASD para caminar, arrastrá para mirar, Shift corre. Espacio hace la acción que aparece en el botón naranja (bomba, cascada, fuego, puerta, barra). G agarra y suelta muebles, R los gira, Supr los borra. B birra, F faso. M abre este menú. ✦ Crear abre el chat para agregar y cambiar cosas.';dr.appendChild(tip);
  const mb=$('mbtn'),open=v=>{dr.hidden=!v;mb.setAttribute('aria-expanded',v)};mb.addEventListener('click',()=>open(dr.hidden));$('dclose').addEventListener('click',()=>open(false));
  dr.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.k||b.dataset.w||b.id==='livebtn'||b.dataset.t==='sys'||b.id==='wout'))open(false)});
  addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&ae.tagName==='INPUT')return;if(e.key==='m'||e.key==='M')open(dr.hidden);if(e.key==='Escape')open(false)});
