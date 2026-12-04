@@ -332,7 +332,10 @@ PAR=S;
 const CURT=(()=>{const g=CG(S);g.visible=false;fallL(g,1.15,1.4,-0.1,0.22,1.12);const b2=fallL(g,1.0,1.32,-0.1,0.3,1.17);b2.position.x=.04;const b3=fallL(g,.7,1.38,-0.1,0.26,1.08);b3.position.x=-.12;
  const f=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.35),foamM);f.rotation.x=-Math.PI/2;f.position.set(0,-0.085,1.14);g.add(f);return g})();
 const L2W=(lx,y,lz)=>new THREE.Vector3(4+(lx-lz)*0.7071,y,4+(lx+lz)*0.7071);
-function cas(k){Object.entries(CAS).forEach(([n,g])=>g.visible=n===k);document.querySelectorAll('button[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
+var CASK='rocas';const CASN={rocas:'Rocas',muro:'Muro llorón',lamina:'Lámina inox'};
+function desState(){return{t:'des',c:CASK,ps:Object.assign({},PS),e2:ET2,n:ME&&ME.n||''}}
+function desSend(what){if(!NET)return;const m=desState();m.w=what||'';try{NET.send(m)}catch(e){}}
+function cas(k){CASK=k;Object.entries(CAS).forEach(([n,g])=>g.visible=n===k);document.querySelectorAll('button[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 const STOOLS=[4.7,5.4,6.1].map(z=>{const g=new THREE.Group();g.userData.nomerge=true;g.position.set(5.12,0,z);S.add(g);const st=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.05,16),M.woodL);st.position.y=0.75;st.castShadow=true;g.add(st);const lg=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,.74,8),M.steel);lg.position.y=0.37;g.add(lg);const rg=new THREE.Mesh(new THREE.TorusGeometry(.15,.012,6,16),M.steel);rg.rotation.x=Math.PI/2;rg.position.y=0.3;g.add(rg);return{g,z,out:0,goal:0}});
 
 // parrillero afuera, paralelo a la barra
@@ -570,8 +573,8 @@ sky();
 const tod=document.getElementById('tod');tod.addEventListener('click',()=>{mode=(mode+1)%3;tod.textContent='Luz: '+MODES[mode];sky()});
 const KS=['afl','enr','arom','gram','pis'],PS={};
 function setP(k,on){PS[k]=on;if(k==='agua')darkWater(on);else PZ[k].visible=on;const b=document.querySelector(`#pz button[data-p="${k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
-document.querySelectorAll('#pz button[data-p]').forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p,!PS[b.dataset.p])));
-document.getElementById('pall').addEventListener('click',()=>{const on=!KS.every(k=>PS[k]);KS.forEach(k=>setP(k,on))});
+document.querySelectorAll('#pz button[data-p]').forEach(b=>b.addEventListener('click',()=>{setP(b.dataset.p,!PS[b.dataset.p]);desSend('p')}));
+document.getElementById('pall').addEventListener('click',()=>{const on=!KS.every(k=>PS[k]);KS.forEach(k=>setP(k,on));desSend('p')});
 setP('enr',true);
 const ghostM=new THREE.MeshStandardMaterial({color:0xa9b6bf,transparent:true,opacity:.13,depthWrite:false,roughness:.5}),ghostW=new THREE.MeshStandardMaterial({color:0x7fd0ea,transparent:true,opacity:.2,depthWrite:false});
 const GSET=new Set([M.stone,M.laja,M.granite,M.poolIn,M.cope,M.deck,M.woodL,M.led,rockM,rockM2,wetM,M.fall,foamM,M.soil,mulchM]);let ghosted=[];
@@ -750,7 +753,7 @@ function walkStep(){const dt=Math.min(clk.getDelta(),.05),k=WALK.keys,t=performa
 function walkStart(m){audioStart();if(sysOn)tab('dis');WALK.mode=m;O.enabled=false;goal=null;AV.visible=m==='tp';document.body.classList.add('walk');C.fov=m==='fp'?72:60;C.updateProjectionMatrix();clk.getDelta();document.querySelectorAll('#wbar button[data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===m))}
 function walkEnd(){WALK.lvl=0;HB=false;HF=false;['wbir','wfas'].forEach(id=>document.getElementById(id).classList.remove('on'));[PROP.b3,PROP.c3,PROP.b1,PROP.c1].forEach(o=>o.visible=false);WALK.mode=null;WALK.state='walk';WALK.anim=null;WALK.x=0.9;WALK.z=7.6;WALK.y=0;WALK.yaw=-0.71;O.enabled=true;AV.visible=false;document.body.classList.remove('walk');C.rotation.order='XYZ';size();go('gen')}
 document.querySelectorAll('button[data-w]').forEach(b=>b.addEventListener('click',()=>walkStart(b.dataset.w)));
-document.getElementById('wout').addEventListener('click',walkEnd);document.getElementById('wact').addEventListener('click',doAct);['et2','wet2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setET2(!ET2)));document.getElementById('wbir').addEventListener('click',()=>toggleHold('birra'));document.getElementById('wfas').addEventListener('click',()=>toggleHold('faso'));['snd','wsnd'].forEach(id=>document.getElementById(id).addEventListener('click',sndToggle));
+document.getElementById('wout').addEventListener('click',walkEnd);document.getElementById('wact').addEventListener('click',doAct);['et2','wet2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{setET2(!ET2);desSend('e')}));document.getElementById('wbir').addEventListener('click',()=>toggleHold('birra'));document.getElementById('wfas').addEventListener('click',()=>toggleHold('faso'));['snd','wsnd'].forEach(id=>document.getElementById(id).addEventListener('click',sndToggle));
 document.getElementById('wluz').addEventListener('click',()=>tod.click());
 addEventListener('keydown',e=>{if(!WALK.mode)return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;const k=e.key.toLowerCase();WALK.keys[k]=true;if(e.shiftKey)WALK.keys.shift=true;if(k.startsWith('arrow')||k===' ')e.preventDefault();if(k===' '&&!e.repeat)doAct();if(k==='b'&&!e.repeat)toggleHold('birra');if(k==='f'&&!e.repeat)toggleHold('faso');if(k==='escape')walkEnd()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();WALK.keys[k]=false;if(!e.shiftKey)WALK.keys.shift=false});
@@ -776,6 +779,7 @@ function onMsg(m){if(!m||typeof m!=='object'||!m.t)return;
   const first=!r.s;if(first){r.g.position.set(+m.x||0,+m.y||0,+m.z||0);r.prevY=+m.y||0}r.tx=+m.x||0;r.ty=+m.y||0;r.tz=+m.z||0;if(m.fu!==undefined&&r.fu!==m.fu){if(r.fu!==undefined||m.fu)setFire(!!m.fu,false);r.fu=m.fu}r.yaw=+m.a||0;r.s=m;r.last=performance.now();if(first)netUI()}
  else if(m.t==='fire')setFire(!!m.on,false);
  else if(m.t==='obj'&&m.o&&['add','upd','del'].includes(m.op)){if(!(HOLDO&&HOLDO.id===m.o.id))objOp(m.op,m.o,false)}
+ else if(m.t==='des'){if(m.c&&CAS[m.c]&&m.c!==CASK){cas(m.c);if(m.w==='c')chatAdd('Sistema',(String(m.n||'Alguien').slice(0,18))+' cambió la cascada a '+CASN[m.c]+'.')}if(m.ps&&typeof m.ps==='object')Object.keys(PS).forEach(k=>{if(k in m.ps&&PS[k]!==!!m.ps[k])setP(k,!!m.ps[k])});if(typeof m.e2==='boolean'&&m.e2!==ET2)setET2(m.e2)}
  else if(m.t==='vinv'||m.t==='dj'||m.t==='vinf')vinMsg(m);
  else if(m.t==='objs'&&Array.isArray(m.list)){loadObjs(m.list);if(m.mats)Object.entries(m.mats).forEach(([k,c])=>setMat(k,c,false))}
  else if(m.t==='mat')setMat(String(m.k),m.c,false);
@@ -806,7 +810,7 @@ async function goLive(room,name){room=String(room).toUpperCase().replace(/[^A-Z0
  let peer,host=false;try{peer=await start(true);host=true}catch(e){if(e&&e.type==='unavailable-id')peer=await start(false);else throw e}
  ME.id=peer.id;NET={room,mode:host?'host':'client',peer,conns:new Map(),prox:true,mic:null,calls:new Map(),roster:[]};
  const relay=(o,ex)=>NET.conns.forEach((c,pid)=>{if(pid!==ex&&c.open)c.send(o)});
- if(host){NET.send=o=>relay(o);peer.on('connection',c=>{c.on('open',()=>{NET.conns.set(c.peer,c);sendRoster();try{c.send({t:'objs',list:serObjs(),mats:MATS});vinHello(c)}catch(e){}});c.on('data',m=>{onMsg(m);relay(m,c.peer)});c.on('close',()=>{if(!NET)return;NET.conns.delete(c.peer);relay({t:'bye',id:c.peer});delRemote(c.peer);sendRoster()})})}
+ if(host){NET.send=o=>relay(o);peer.on('connection',c=>{c.on('open',()=>{NET.conns.set(c.peer,c);sendRoster();try{c.send({t:'objs',list:serObjs(),mats:MATS});vinHello(c);c.send(desState())}catch(e){}});c.on('data',m=>{onMsg(m);relay(m,c.peer)});c.on('close',()=>{if(!NET)return;NET.conns.delete(c.peer);relay({t:'bye',id:c.peer});delRemote(c.peer);sendRoster()})})}
  else{const c=peer.connect(hostId,{reliable:true});NET.send=o=>{if(c.open)c.send(o)};c.on('data',m=>onMsg(m));
   c.on('close',()=>{if(!NET||NET.peer!==peer)return;chatAdd('Sistema','Se fue el anfitrión de la sala. Reconectando…');const n=ME.n;stopLive(true);setTimeout(()=>goLive(room,n).catch(netErr),800+Math.random()*2500)})}
  peer.on('call',call=>{call.answer(NET&&NET.mic?NET.mic:undefined);call.sending=!!(NET&&NET.mic);hookCall(call)});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
@@ -837,7 +841,7 @@ function netErr(e){const msg=(e&&e.type==='browser-incompatible')||!window.RTCPe
 const pzb=document.getElementById('pzb'),pz=document.getElementById('pz');pzb.addEventListener('click',()=>{pz.hidden=!pz.hidden;pzb.classList.toggle('on',!pz.hidden)});
 
 const V={sys:[[2.3,1.0,7.6],[4.5,0.05,5.1]],gen:[[-7.5,8.5,15],[3.5,0.8,3.8]],bbq:[[3.2,2.4,9.4],[7.6,1.3,6.0]],pool:[[1.6,1.6,9.8],[4.6,0.8,3.2]],top:[[4.5,19,3.6],[4.5,0,3.5]],cas:[[1.4,1.8,7.5],[4.1,0.7,3.9]]};
-document.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',()=>cas(b.dataset.c)));
+document.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',()=>{cas(b.dataset.c);desSend('c')}));
 cas('rocas');
 let goal=null;
 function go(k){const [p,t]=V[k];goal={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};document.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
