@@ -568,24 +568,28 @@ function buildAvatar(AV,cc){cc=cc||{};{const skin=new THREE.MeshStandardMaterial
  const Mx=(geo,m,par,x,y,z)=>{const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);par.add(me);return me};
  const torso=new THREE.Group();torso.position.y=.92;AV.add(torso);
  Mx(new THREE.CylinderGeometry(.155,.165,.22,14),shorts,torso,0,0,0).scale.z=.8;
- Mx(new THREE.CylinderGeometry(.18,.145,.5,14),skin,torso,0,.36,0).scale.z=.72;
- Mx(new THREE.SphereGeometry(.17,14,10),skin,torso,0,.56,0).scale.set(1.1,.42,.7);
- const head=new THREE.Group();head.position.set(0,.64,0);torso.add(head);
+ const chest=new THREE.Group();chest.position.y=.12;torso.add(chest);
+ Mx(new THREE.CylinderGeometry(.165,.15,.2,14),skin,chest,0,.0,0).scale.z=.74;
+ Mx(new THREE.CylinderGeometry(.18,.165,.32,14),skin,chest,0,.26,0).scale.z=.72;
+ Mx(new THREE.SphereGeometry(.17,14,10),skin,chest,0,.44,0).scale.set(1.1,.42,.7);
+ const head=new THREE.Group();head.position.set(0,.52,0);chest.add(head);
  Mx(new THREE.CylinderGeometry(.048,.052,.1,10),skin,head,0,0,0);
  Mx(new THREE.SphereGeometry(.105,16,12),skin,head,0,.12,0).scale.y=1.08;
  Mx(new THREE.SphereGeometry(.112,16,12,0,Math.PI*2,0,Math.PI*.55),hairM,head,0,.15,.01).scale.set(1,1.05,1.05);
  Mx(new THREE.BoxGeometry(.16,.04,.05),hairM,head,0,.2,-.08).rotation.x=-.4;
  Mx(new THREE.BoxGeometry(.17,.035,.02),lens,head,0,.13,-.1);
- const hips=[],knees=[],sh=[],el=[],hands=[];
+ Mx(new THREE.SphereGeometry(.018,6,5),skin,head,0,.1,-.105);
+ const hips=[],knees=[],feet=[],sh=[],el=[],hands=[];
  [-1,1].forEach(sd=>{const hp=new THREE.Group();hp.position.set(sd*.085,0,0);torso.add(hp);
   Mx(new THREE.CylinderGeometry(.068,.055,.44,10),skin,hp,0,-.22,0);Mx(new THREE.CylinderGeometry(.083,.078,.2,10),shorts,hp,0,-.09,0);
-  const kn=new THREE.Group();kn.position.y=-.44;hp.add(kn);Mx(new THREE.SphereGeometry(.052,10,8),skin,kn,0,0,0);Mx(new THREE.CylinderGeometry(.052,.04,.43,10),skin,kn,0,-.215,0);Mx(new THREE.BoxGeometry(.085,.045,.2),skin,kn,0,-.445,-.05);
-  hips.push(hp);knees.push(kn);
-  const s=new THREE.Group();s.position.set(sd*.215,.52,0);torso.add(s);Mx(new THREE.SphereGeometry(.05,10,8),skin,s,0,0,0);Mx(new THREE.CylinderGeometry(.045,.038,.29,10),skin,s,0,-.145,0);
-  const e=new THREE.Group();e.position.y=-.29;s.add(e);Mx(new THREE.SphereGeometry(.037,10,8),skin,e,0,0,0);Mx(new THREE.CylinderGeometry(.036,.03,.26,10),skin,e,0,-.13,0);
-  const h=new THREE.Group();h.position.y=-.27;e.add(h);Mx(new THREE.SphereGeometry(.038,10,8),skin,h,0,-.02,0).scale.set(.8,1.2,.9);
+  const kn=new THREE.Group();kn.position.y=-.44;hp.add(kn);Mx(new THREE.SphereGeometry(.052,10,8),skin,kn,0,0,0);Mx(new THREE.CylinderGeometry(.052,.04,.41,10),skin,kn,0,-.205,0);
+  const an=new THREE.Group();an.position.y=-.425;kn.add(an);Mx(new THREE.SphereGeometry(.04,8,6),skin,an,0,0,0);Mx(new THREE.BoxGeometry(.085,.045,.21),skin,an,0,-.02,-.055);
+  hips.push(hp);knees.push(kn);feet.push(an);
+  const s=new THREE.Group();s.position.set(sd*.215,.40,0);chest.add(s);Mx(new THREE.SphereGeometry(.05,10,8),skin,s,0,0,0);Mx(new THREE.CylinderGeometry(.045,.038,.29,10),skin,s,0,-.145,0);
+  const e=new THREE.Group();e.position.y=-.29;s.add(e);Mx(new THREE.SphereGeometry(.037,10,8),skin,e,0,0,0);Mx(new THREE.CylinderGeometry(.036,.03,.25,10),skin,e,0,-.125,0);
+  const h=new THREE.Group();h.position.y=-.26;e.add(h);Mx(new THREE.SphereGeometry(.03,8,6),skin,h,0,0,0);Mx(new THREE.BoxGeometry(.05,.075,.03),skin,h,0,-.045,0);Mx(new THREE.BoxGeometry(.018,.04,.018),skin,h,sd*-.028,-.03,-.015).rotation.z=sd*.4;
   sh.push(s);el.push(e);hands.push(h)});
- AV.userData={torso,head,hips,knees,sh,el,hands};AV.traverse(o=>{if(o.isMesh)o.castShadow=true})}}
+ AV.userData={torso,chest,head,hips,knees,feet,sh,el,hands,J:[torso,chest,head,...hips,...knees,...feet,...sh,...el,...hands]};AV.traverse(o=>{if(o.isMesh)o.castShadow=true})}}
 const AV=new THREE.Group();AV.visible=false;S.add(AV);buildAvatar(AV);
 const BLK=[[0.2,4.0,4,6.3],[4.22,5.32,4.18,6.47],[7.1,8.65,3.85,8.2],[0,1.2,3.25,3.86],[2.0,3.8,3.25,3.86],[3.7,5.0,3.2,4.3],[0.4,3.6,1.2,1.95],[0.25,3.75,0.55,0.9],[0.25,3.75,2.15,2.6],[-3.6,-1.85,1.3,3.3],
  [-2.12,-1.28,5.18,6.02],[-2.0,-1.4,4.45,5.05],[-1.2,-0.6,5.65,6.25],[-2.8,-2.2,5.65,6.25],[-2.0,-1.4,6.2,6.8],[-3.55,-2.75,3.7,4.5],[-3.6,-2.8,7.7,8.5],[-3.6,-2.9,6.15,6.75],[-0.85,-0.05,7.85,8.55],
@@ -629,16 +633,21 @@ function sndUI(){['snd','wsnd'].forEach(id=>{const b=document.getElementById(id)
 function sndToggle(){if(!AC){audioStart();return}sndOn=!sndOn;if(sndOn&&AC.state==='suspended')AC.resume();sndUI()}
 // poses
 const pose=(k,t,mv)=>poseAv(AV,k,t,mv,WALK.ph);
-function poseAv(av,k,t,mv,ph){const U=av.userData,H=U.hips,K=U.knees,Sh=U.sh,E=U.el;let lean=0;
- U.torso.rotation.set(0,0,0);U.torso.position.y=.92;U.head.rotation.set(0,0,0);Sh.forEach((s,i)=>s.rotation.set(0,0,(i?1:-1)*.07));E.forEach(e=>e.rotation.set(0,0,0));H.forEach(h=>h.rotation.set(0,0,0));K.forEach(q=>q.rotation.set(0,0,0));
+function poseAv(av,k,t,mv,ph){const U=av.userData,H=U.hips,K=U.knees,F=U.feet,Sh=U.sh,E=U.el,W=U.hands,Ch=U.chest;let lean=0;
+ const now=performance.now(),dt=Math.min(.1,(now-(U.lt||now))/1000);U.lt=now;if(U.lk!==k){U.tr=U.lk?0.5:0;U.lk=k}U.tr=Math.max(0,(U.tr||0)-dt);
+ const prev=U.J.map(j=>[j.rotation.x,j.rotation.y,j.rotation.z]),py=U.torso.position.y;
+ U.J.forEach(j=>j.rotation.set(0,0,0));U.torso.position.y=.92;Sh.forEach((s,i)=>s.rotation.z=(i?1:-1)*.07);
  if(k==='walk'){if(mv){const p=ph,s=Math.sin(p),c=Math.cos(p);H[0].rotation.x=s*.5;H[1].rotation.x=-s*.5;K[0].rotation.x=-Math.max(0,c)*1.05-.05;K[1].rotation.x=-Math.max(0,-c)*1.05-.05;
-   Sh[0].rotation.x=-s*.45;Sh[1].rotation.x=s*.45;E[0].rotation.x=.25+Math.max(0,-s)*.4;E[1].rotation.x=.25+Math.max(0,s)*.4;U.torso.position.y=.92+Math.abs(c)*.025;U.torso.rotation.y=s*.09;U.torso.rotation.x=-.04;U.head.rotation.y=-s*.07}
-  else{U.torso.position.y=.92+Math.sin(t*1.5)*.004;E.forEach(e=>e.rotation.x=.12);U.head.rotation.x=Math.sin(t*.4)*.05;U.head.rotation.y=Math.sin(t*.23)*.25}}
- else if(k==='swim'){const q=Math.sin(t*3),q2=Math.sin(t*3+1.2);H[0].rotation.x=.35+q*.3;H[1].rotation.x=.35-q*.3;K[0].rotation.x=-.6-q2*.4;K[1].rotation.x=-.6+q2*.4;Sh.forEach((s,i)=>{s.rotation.z=(i?1:-1)*(.75+.25*q);s.rotation.x=.35});E.forEach((e,i)=>e.rotation.x=.6+(i?q:-q)*.2);U.torso.rotation.x=-.08}
- else if(k==='tuck'){H.forEach(h=>h.rotation.x=1.9);K.forEach(q=>q.rotation.x=-2.3);Sh.forEach((s,i)=>{s.rotation.x=1.15;s.rotation.z=(i?-1:1)*.15});E.forEach(e=>e.rotation.x=1.3);U.torso.rotation.x=-.45;U.head.rotation.x=-.3}
- else if(k==='seat'){H.forEach((h,i)=>h.rotation.x=1.45+(i?.05:-.05));K.forEach((q,i)=>q.rotation.x=-.25-(i?.12:0));Sh.forEach((s,i)=>{s.rotation.z=(i?1:-1)*1.35;s.rotation.x=.1});E.forEach(e=>e.rotation.x=.2);U.head.rotation.x=.22+Math.sin(t*.5)*.05;lean=.12}
- else if(k==='stool'){H.forEach((h,i)=>h.rotation.x=1.5+(i?.04:-.04));K.forEach(q=>q.rotation.x=-1.5);Sh.forEach((s,i)=>{s.rotation.x=.95;s.rotation.z=(i?-1:1)*.12});E.forEach(e=>e.rotation.x=.75);U.head.rotation.y=Math.sin(t*.3)*.3}
- else if(k==='climb'){H[0].rotation.x=1.3;K[0].rotation.x=-1.6;H[1].rotation.x=.2;K[1].rotation.x=-.3;Sh.forEach(s=>{s.rotation.x=-2.6;s.rotation.z=0});E.forEach(e=>e.rotation.x=.3);U.torso.rotation.x=-.25}
+   F.forEach((f,i)=>{f.rotation.x=-(H[i].rotation.x+K[i].rotation.x)*.75+(i?Math.max(0,s):Math.max(0,-s))*.35});
+   Sh[0].rotation.x=-s*.45;Sh[1].rotation.x=s*.45;E[0].rotation.x=.25+Math.max(0,-s)*.4;E[1].rotation.x=.25+Math.max(0,s)*.4;W.forEach(w=>w.rotation.x=.15);
+   U.torso.position.y=.92+Math.abs(c)*.025;U.torso.rotation.y=s*.1;Ch.rotation.y=-s*.16;Ch.rotation.x=.04;U.head.rotation.y=s*.05}
+  else{const b=Math.sin(t*1.5);U.torso.position.y=.92+b*.004;Ch.rotation.x=-b*.015;E.forEach(e=>e.rotation.x=.12);W.forEach((w,i)=>w.rotation.z=(i?1:-1)*.08);U.head.rotation.x=Math.sin(t*.4)*.05;U.head.rotation.y=Math.sin(t*.23)*.3;H[1].rotation.z=.04;K[1].rotation.x=-.06}}
+ else if(k==='swim'){const q=Math.sin(t*3),q2=Math.sin(t*3+1.2);H[0].rotation.x=.35+q*.3;H[1].rotation.x=.35-q*.3;K[0].rotation.x=-.6-q2*.4;K[1].rotation.x=-.6+q2*.4;F.forEach(f=>f.rotation.x=-.7);Sh.forEach((s,i)=>{s.rotation.z=(i?1:-1)*(.75+.25*q);s.rotation.x=.35});E.forEach((e,i)=>e.rotation.x=.6+(i?q:-q)*.2);W.forEach((w,i)=>w.rotation.z=(i?1:-1)*q*.4);U.torso.rotation.x=-.05;Ch.rotation.x=-.06}
+ else if(k==='tuck'){H.forEach(h=>h.rotation.x=1.9);K.forEach(q=>q.rotation.x=-2.3);F.forEach(f=>f.rotation.x=-.5);Sh.forEach((s,i)=>{s.rotation.x=1.15;s.rotation.z=(i?-1:1)*.15});E.forEach(e=>e.rotation.x=1.3);U.torso.rotation.x=-.25;Ch.rotation.x=-.3;U.head.rotation.x=-.3}
+ else if(k==='seat'){H.forEach((h,i)=>h.rotation.x=1.45+(i?.05:-.05));K.forEach((q,i)=>q.rotation.x=-.25-(i?.12:0));F.forEach(f=>f.rotation.x=-.45);Sh.forEach((s,i)=>{s.rotation.z=(i?1:-1)*1.35;s.rotation.x=.1});E.forEach(e=>e.rotation.x=.2);W.forEach((w,i)=>w.rotation.z=(i?-1:1)*.3);Ch.rotation.x=.1;U.head.rotation.x=.2+Math.sin(t*.5)*.05;lean=.12}
+ else if(k==='stool'){H.forEach((h,i)=>{h.rotation.x=1.5+(i?.04:-.04);h.rotation.z=(i?1:-1)*.06});K.forEach(q=>q.rotation.x=-1.5);Sh.forEach((s,i)=>{s.rotation.x=.95;s.rotation.z=(i?-1:1)*.12});E.forEach(e=>e.rotation.x=.75);W.forEach(w=>w.rotation.x=-.2);Ch.rotation.x=-.12;U.head.rotation.y=Math.sin(t*.3)*.35}
+ else if(k==='climb'){H[0].rotation.x=1.3;K[0].rotation.x=-1.6;H[1].rotation.x=.2;K[1].rotation.x=-.3;F[0].rotation.x=.3;Sh.forEach(s=>{s.rotation.x=-2.6;s.rotation.z=0});E.forEach(e=>e.rotation.x=.3);U.torso.rotation.x=-.15;Ch.rotation.x=-.15}
+ const a=U.tr>0?1-Math.exp(-dt*9):1;if(a<1){U.J.forEach((j,i)=>{const p=prev[i];j.rotation.x=p[0]+(j.rotation.x-p[0])*a;j.rotation.y=p[1]+(j.rotation.y-p[1])*a;j.rotation.z=p[2]+(j.rotation.z-p[2])*a});U.torso.position.y=py+(U.torso.position.y-py)*a}
  return lean}
 const ACTL={clavado:'Saltar a la piscina',banqueta:'Sentarse en la barra',pararse:'Pararse',bomba:'Tirarse de bomba',sentarse:'Sentarse bajo la cascada',salir:'Salir del agua',levantarse:'Levantarse'};
 function anim(o){WALK.anim=Object.assign({x0:WALK.x,z0:WALK.z,y0:WALK.y,u:0},o);WALK.state='anim'}
@@ -652,7 +661,7 @@ var HB=false,HF=false,LASTEX=-1;const PROP={};
  const mkB=()=>{const g=new THREE.Group();const add=(geo,m,y)=>{const me=new THREE.Mesh(geo,m);me.position.y=y;g.add(me)};add(new THREE.CylinderGeometry(.032,.032,.15,14),glass,0);add(new THREE.CylinderGeometry(.0335,.0335,.06,14),lab,0);add(new THREE.CylinderGeometry(.013,.031,.05,12),glass,.1);add(new THREE.CylinderGeometry(.012,.013,.05,10),glass,.145);add(new THREE.CylinderGeometry(.014,.014,.01,10),capM,.172);return g};
  const cigM=new THREE.MeshStandardMaterial({color:0xf4f0e6,roughness:.8});PROP.emb=new THREE.MeshStandardMaterial({color:0x331100,emissive:0xff5a1a,emissiveIntensity:1.5});
  const mkC=()=>{const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.0055,.0068,.085,8),cigM);c.rotation.z=Math.PI/2;g.add(c);const e=new THREE.Mesh(new THREE.SphereGeometry(.007,8,6),PROP.emb);e.position.x=.044;g.add(e);g.userData.tip=e;return g};
- PROP.b3=mkB();PROP.b3.position.set(0,-0.05,-0.02);PROP.c3=mkC();PROP.c3.position.set(0,-0.03,-0.03);PROP.c3.rotation.y=Math.PI/2;AV.userData.hands[1].add(PROP.b3);AV.userData.hands[0].add(PROP.c3);
+ PROP.b3=mkB();PROP.b3.position.set(0,-0.06,-0.03);PROP.c3=mkC();PROP.c3.position.set(0,-0.03,-0.03);PROP.c3.rotation.y=Math.PI/2;AV.userData.hands[1].add(PROP.b3);AV.userData.hands[0].add(PROP.c3);
  PROP.mkB=mkB;PROP.mkC=mkC;PROP.b1=mkB();PROP.c1=mkC();const fp=new THREE.Group();fp.add(PROP.b1,PROP.c1);C.add(fp);S.add(C);
  [PROP.b3,PROP.c3,PROP.b1,PROP.c1].forEach(o=>o.visible=false)}
 const SMK=[],smkM=new THREE.SpriteMaterial({map:glowT,color:0xd9d9d9,transparent:true,opacity:.35,depthWrite:false});
@@ -661,13 +670,14 @@ function smkStep(dt){for(let i=SMK.length-1;i>=0;i--){const sp=SMK[i],d=sp.userD
 function pssst(){if(!AC||!sndOn)return;const t=AC.currentTime,len=AC.sampleRate*.35,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.5);const s2=AC.createBufferSource();s2.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=3000;const g=AC.createGain();g.gain.value=.5;s2.connect(f);f.connect(g);g.connect(MASTER);s2.start(t)}
 function toggleHold(k){audioStart();if(k==='birra'){HB=!HB;if(HB)pssst()}else HF=!HF;document.getElementById('wbir').classList.toggle('on',HB);document.getElementById('wfas').classList.toggle('on',HF)}
 const tmpV=new THREE.Vector3(),fwdV=new THREE.Vector3();
+function placeBeer(b,hand,onBar,z){if(onBar){if(b.parent!==S)S.add(b);b.position.set(5.18,1.155,z-0.16);b.rotation.set(0,0,0)}else if(b.parent!==hand){hand.add(b);b.position.set(0,-0.06,-0.03);b.rotation.set(0,0,0)}}
 function holdArms(U,hb,hf,B,F){if(B)U.el[1].rotation.x=Math.max(U.el[1].rotation.x,.55);if(F)U.el[0].rotation.x=Math.max(U.el[0].rotation.x,.55);
   U.sh[1].rotation.x+=(1.35-U.sh[1].rotation.x)*hb;U.sh[1].rotation.z+=(-.28-U.sh[1].rotation.z)*hb;U.el[1].rotation.x+=(1.95-U.el[1].rotation.x)*hb;
   U.sh[0].rotation.x+=(1.35-U.sh[0].rotation.x)*hf;U.sh[0].rotation.z+=(.28-U.sh[0].rotation.z)*hf;U.el[0].rotation.x+=(1.95-U.el[0].rotation.x)*hf;U.head.rotation.x+=(.25-U.head.rotation.x)*hb;}
 function holdStep(t,dt){const tp=WALK.mode==='tp';PROP.b3.visible=tp&&HB;PROP.c3.visible=tp&&HF;PROP.b1.visible=!tp&&HB;PROP.c1.visible=!tp&&HF;smkStep(dt);if(!HB&&!HF)return;
  const ph=t%8,cyc=Math.floor(t/8),win=st=>ph<st||ph>st+1.5?0:Math.sin(Math.PI*(ph-st)/1.5),hb=HB?win(2.3):0,hf=HF?win(6.3):0;
  const busy=WALK.state==='anim'&&WALK.anim&&WALK.anim.pose!=='seat';
- if(tp&&!busy){holdArms(AV.userData,hb,hf,HB,HF);PROP.b3.rotation.x=hb*1.8}
+ if(tp&&!busy){holdArms(AV.userData,hb,hf,HB,HF);PROP.b3.rotation.x=-hb*1.05}placeBeer(PROP.b3,AV.userData.hands[1],WALK.state==='stool'&&HB&&hb<.06,WALK.z);
  const L=(a,b,w)=>a+(b-a)*w;
  PROP.b1.position.set(L(.2,.03,hb),L(-.27,-.09,hb),L(-.5,-.24,hb));PROP.b1.rotation.set(L(0,1.25,hb),0,L(.1,0,hb));
  PROP.c1.position.set(L(-.16,-.02,hf),L(-.2,-.07,hf),L(-.42,-.17,hf));PROP.c1.rotation.set(0,L(1.95,1.57,hf),L(-.1,0,hf));
@@ -756,7 +766,7 @@ function netStep(){const now=performance.now(),t=now/1000,dt=Math.min(.1,(now-(n
   r.g.position.x+=(r.tx-r.g.position.x)*k;r.g.position.y+=(r.ty-r.g.position.y)*k;r.g.position.z+=(r.tz-r.g.position.z)*k;
   let dy=r.yaw-r.g.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const ny=r.g.rotation.y+dy*k;if(s.mv)r.ph+=dt*8;
   const pk=['walk','swim','tuck','seat','climb','stool'].includes(s.pk)?s.pk:'walk';poseAv(r.g,pk,t,!!s.mv,r.ph);
-  const ph=t%8,win=st=>ph<st||ph>st+1.5?0:Math.sin(Math.PI*(ph-st)/1.5),hb=s.hb?win(2.3):0,hf=s.hf?win(6.3):0;holdArms(r.g.userData,hb,hf,!!s.hb,!!s.hf);r.b.visible=!!s.hb;r.c.visible=!!s.hf;r.b.rotation.x=hb*1.8;
+  const ph=t%8,win=st=>ph<st||ph>st+1.5?0:Math.sin(Math.PI*(ph-st)/1.5),hb=s.hb?win(2.3):0,hf=s.hf?win(6.3):0;holdArms(r.g.userData,hb,hf,!!s.hb,!!s.hf);r.b.visible=!!s.hb;r.c.visible=!!s.hf;r.b.rotation.x=-hb*1.05;placeBeer(r.b,r.g.userData.hands[1],s.pk==='stool'&&!!s.hb&&hb<.06,r.g.position.z);
   r.g.rotation.order='YXZ';r.g.rotation.set(+s.l||0,ny,0);
   if(pk==='tuck'&&r.prevY>WATER+.3&&r.g.position.y<=WATER+.3)bombaSplash(r.g.position.x,r.g.position.z);r.prevY=r.g.position.y;
   if(r.audio&&NET){if(WALK.mode)NV.set(WALK.x,WALK.y+1.5,WALK.z);else NV.copy(C.position);const d=NV.distanceTo(r.g.position);r.audio.g.gain.value=NET.prox?Math.max(.12,Math.min(1.4,1.6/(1+d*.35))):1}})}
