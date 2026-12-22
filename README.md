@@ -6,6 +6,10 @@ Todo junto en un solo repo, ordenado por obra. Portada: https://smartbuildinguru
 
 - [Recorrido 3D en vivo](quincho-piscina-3d/) — patio con pérgola, piscina con cascada, barra y parrillero; paseo en 1ª y 3ª persona y modo **En vivo** para recorrerlo con clientes o colegas a la vez, con voz y chat.
 
+## Paseo de la exposición
+
+- [Visor 3D de la sala](exposicion-paseo/) — sala de 8,64 × 7,50 m con las obras de Ale, Betina, Cami, Flor y Luli, Nati y Teo; planta vinculada, recorrido y paseo guiado. Versión en un solo archivo para descargar: [paseo-exposicion.html](exposicion-paseo/paseo-exposicion.html).
+
 ## Juan Carlos García
 
 - [Proyecto de locales 250 m² · Pedragosa Sierra](juan-carlos-garcia/) — padrones 10596/97/98: implantación, planta de 2 a 5 locales, fachadas, estructura, 3D por capas con opciones de panel, rubrado, previsiones por local y rentabilidad.
