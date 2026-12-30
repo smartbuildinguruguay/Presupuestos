@@ -32,7 +32,7 @@ Todo junto en un solo repo, ordenado por obra. Portada: https://smartbuildinguru
 
 ## Casa Eden Rock
 
-- [Visor de etapas constructivas](eden-rock/configuracion-estructural/) — Modelo 3D de la estructura por etapas, memoria descriptiva, presupuesto y cronograma, terminaciones y estudio de techo. _(antes: EDEN-ROCK-CONFIGURACION-ESTRUCTURAL)_
+- [Visor de etapas constructivas](eden-rock/configuracion-estructural/) — Modelo 3D de la estructura por etapas, memoria descriptiva y terminaciones. _(antes: EDEN-ROCK-CONFIGURACION-ESTRUCTURAL)_
 - [Terminaciones incluidas · Barn House](eden-rock/barn-house/) — Lista de terminaciones incluidas en la propuesta. _(antes: Eden-Rock---Barn-House)_
 - [Presupuestador · Propuesta 3](eden-rock/propuesta-3/) — Presupuestador v4.6 con la propuesta 3. _(antes: PROPUESTA-3-EDEN-ROCK-)_
 - [Presupuestador v4.6](eden-rock/presupuestador/) — Versión completa del presupuestador real. _(antes: PRESUPUESTO-EDEN-ROCK-)_
